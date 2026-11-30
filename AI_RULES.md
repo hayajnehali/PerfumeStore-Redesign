@@ -48,7 +48,39 @@ Never claim that a command, build, test, commit, push, or deployment succeeded u
 - Do not overwrite files or discard changes without explicit approval.
 - Do not commit or push unless the user explicitly asks.
 
-## 4. Existing project baseline
+## 4. UI-Only Changes — Strict Boundary
+
+**The purpose of this project is to improve the existing user interface and user experience (UI/UX) only. Every implementation change must remain presentation-only and must not alter the system, its data, contracts, or behavior.**
+
+### Allowed changes
+- HTML templates and semantic markup used solely to present existing data and functionality.
+- SCSS/CSS, responsive layouts, spacing, typography, colors, visual states, and animations that do not change functionality.
+- Visual assets and presentation-only resources, subject to the project's asset and licensing rules.
+- TypeScript changes only when strictly necessary for presentation or visual interaction (for example, a display-only class or visual state). Such changes must not alter business rules, data processing, API behavior, or existing user workflows.
+
+### Strictly prohibited changes
+Do not create, modify, rename, remove, or restructure any of the following as part of a design task:
+- DTOs, models, entities, interfaces, types, enums, or API/data contracts.
+- Business logic, business rules, domain behavior, calculations, or validation rules.
+- API endpoints, HTTP request/response structures, payloads, or API integration behavior.
+- Services, repositories, database access, persistence, or database schemas.
+- Authentication, authorization, permissions, tokens, sessions, or identity behavior.
+- Routes, route guards, interceptors, navigation rules, or URL behavior.
+- CRUD operations, data flow, state/data transformations, or data ownership.
+- Existing feature behavior, workflows, or functional controls.
+
+Do not remove, hide in a functionally disabling way, bypass, or replace an existing feature merely to achieve a visual design. Do not substitute mock, static, or hard-coded data for real application data.
+
+### TypeScript safety rule
+Treat TypeScript as behavior-bearing code by default. Before proposing any TypeScript edit, identify the exact presentation-only need and explain why HTML/SCSS alone cannot achieve it. Preserve existing public method signatures, inputs/outputs, event meaning, service calls, data bindings, and control flow. If a proposed TypeScript change could affect behavior or data, it is outside the UI-only scope.
+
+### Stop-and-ask rule
+If a visual requirement appears to require changing any prohibited item, or if it is unclear whether a change is presentation-only, **stop and explain the conflict. Do not implement it.** Present the smallest possible proposed scope and wait for the user's separate, explicit approval. Approval for a design task is not permission to change DTOs, business logic, APIs, or other system behavior.
+
+### Preservation requirement
+All existing functionality, integrations, contracts, data behavior, and user workflows must continue to work exactly as before. A design change is acceptable only when it improves presentation without changing what the system does.
+
+## 5. Existing project baseline
 
 The repository was inspected and the following baseline was observed:
 
@@ -63,7 +95,7 @@ The repository was inspected and the following baseline was observed:
 
 Treat this as an observed baseline, not permission to change it. Inspect the current files and lockfile before relying on exact installed versions or making compatibility decisions. The README may be outdated; prefer the actual workspace and package configuration.
 
-## 5. Technology and dependency restrictions
+## 6. Technology and dependency restrictions
 
 - Keep the existing Angular, TypeScript, Bootstrap, and SCSS stack.
 - Do not upgrade or downgrade Angular, TypeScript, Node.js, Bootstrap, or any dependency without a separate approved plan.
@@ -73,7 +105,7 @@ Treat this as an observed baseline, not permission to change it. Inspect the cur
 - Preserve the existing NgModule-based architecture. Do not migrate components to standalone or change module boundaries without approval.
 - Reuse existing dependencies and project patterns where practical.
 
-## 6. Architecture and existing functionality
+## 7. Architecture and existing functionality
 
 Before changing a feature, inspect its related components, services, models, routes, interceptors, guards, and API usage.
 
@@ -88,7 +120,7 @@ Do not replace real API data with mock or hard-coded data unless the user explic
 
 Keep changes focused and consistent with the existing architecture. Avoid unnecessary refactoring.
 
-## 7. UI and design principles
+## 8. UI and design principles
 
 The target direction is a refined, luxury perfume-store experience. The final brand name, logo, palette, and detailed visual direction must be confirmed by the user rather than assumed.
 
@@ -99,7 +131,7 @@ The target direction is a refined, luxury perfume-store experience. The final br
 - Prefer Bootstrap utilities and existing project styles where appropriate.
 - Do not introduce decorative assets, external services, or third-party fonts without checking their impact and obtaining approval when they add dependencies or external requests.
 
-## 8. SCSS and styling rules
+## 9. SCSS and styling rules
 
 - Follow the existing SCSS organization and naming conventions.
 - Inspect existing global styles and component styles before adding rules.
@@ -109,7 +141,7 @@ The target direction is a refined, luxury perfume-store experience. The final br
 - Consider RTL/LTR behavior and responsive breakpoints.
 - Do not add a new styling library or preprocesser.
 
-## 9. Assets, data, and security
+## 10. Assets, data, and security
 
 - Do not expose API keys, credentials, tokens, private URLs, or other secrets.
 - Do not weaken authentication, authorization, validation, or security controls to make a UI flow work.
@@ -117,7 +149,7 @@ The target direction is a refined, luxury perfume-store experience. The final br
 - Do not add images, fonts, or other assets with unclear licensing or provenance.
 - Preserve privacy and avoid logging sensitive data.
 
-## 10. Verification and change reporting
+## 11. Verification and change reporting
 
 After approved implementation:
 
@@ -128,7 +160,7 @@ After approved implementation:
 - Mention known limitations, unresolved errors, and any manual verification still needed.
 - Never describe unverified behavior as working.
 
-## 11. Communication
+## 12. Communication
 
 - Communicate in Arabic by default unless the user requests another language.
 - Be direct and specific. Explain technical terms when useful.
@@ -139,5 +171,7 @@ After approved implementation:
 ## Core rule
 
 **Analyze → Plan → Wait for explicit approval → Implement only the approved scope → Verify → Report.**
+
+**Project scope: UI/UX presentation only. Preserve all existing DTOs, contracts, business logic, APIs, data flow, and functionality.**
 
 When in doubt, do not modify files. Ask first.
