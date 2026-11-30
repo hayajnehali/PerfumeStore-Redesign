@@ -1,26 +1,49 @@
+// product-collection-section.component.scss
 @use "variable" as *;
 
-.category-section { padding-top:clamp(2.5rem,5vw,5rem)!important; padding-bottom:clamp(2.5rem,5vw,5rem)!important; }
-.category-section .section-title { display:flex; align-items:center; gap:22px; margin:0 0 30px; color:#202020; font-size:clamp(1.25rem,2vw,1.8rem); font-weight:600; letter-spacing:-.02em; }
-.category-section .section-title b { height:1px; background:#eaeaea; }
-.category-section .section-title-main { color:#202020; font:inherit; white-space:nowrap; }
-.category-section .product-section { row-gap:28px; }
-.category-section .card-container { min-width:0; }
-.category-section .product-card { height:100%; overflow:hidden; border:1px solid #eaeaea!important; border-radius:4px; background:#fff; cursor:pointer; transition:border-color .2s ease,transform .2s ease; }
-.category-section .product-card:hover { transform:translateY(-3px); border-color:#cfcfcf!important; }
-.category-section .image-container { width:100%; aspect-ratio:4/5; overflow:hidden; background:#f7f7f7; }
-.category-section .image-container app-image,.category-section .image-container img { display:block; width:100%; height:100%; }
-.category-section .image-container img { object-fit:cover; transition:transform .35s ease; }
-.category-section .product-card:hover .image-container img { transform:scale(1.035); }
-.category-section .card-body { padding:16px 12px 18px; text-align:center; }
-.category-section .card-body>p { margin:0 0 8px; color:#202020; font-family:$fm-nunito; font-size:.92rem; font-weight:600; line-height:1.5; }
-.category-section .price-tag { display:inline-flex; align-items:baseline; gap:5px; color:#202020; font-size:1rem; font-weight:700; letter-spacing:0; }
-.category-section .price-tag small { color:#777; font-size:.75rem; font-weight:500; }
-@media(max-width:767px) {
- .category-section .product-section { row-gap:16px; }
- .category-section .section-title { gap:12px; margin-bottom:22px; }
- .category-section .card-body { padding:12px 8px 14px; }
- .category-section .card-body>p { font-size:.82rem; }
- .category-section .price-tag { font-size:.92rem; }
+.category-section .product-card {
+  border: none !important;
 }
-@media(prefers-reduced-motion:reduce) { .category-section .product-card,.category-section .image-container img { transition:none; } }
+
+// تصميم الاسم والسعر داخل البطاقة
+.category-section .card-body {
+  padding: 0.9rem 0.5rem 1rem;
+
+  // اسم المنتج
+  > p {
+    font-family: $fm-nunito;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: $heading-color;
+    margin-bottom: 0.6rem;
+  }
+
+  // السعر: رقم داكن بارز بدون خلفية
+  .price-tag {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.25rem;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    color: $primary-color;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
+    small {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: $secondary-color;
+      margin-right: 0;
+    }
+  }
+}
+
+/* Product collection responsive grid */
+.category-section .product-section { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin:0; }
+.category-section .product-section>.card-container { width:auto; max-width:none; padding:0; }
+@media(max-width:991px) { .category-section .product-section { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; } }
+@media(max-width:575px) { .category-section .product-section { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
