@@ -3,7 +3,7 @@
 Before doing any work in this repository:
 
 1. Read `AI_RULES.md` completely and follow it as the mandatory project policy.
-2. For every UI/UX, layout, styling, responsive, typography, visual asset, or component-design task, read `UI_UX_PROJECT_REFERENCE.md` completely before analyzing or proposing changes. Treat it as the design-architecture reference, and verify relevant details against current source because the code may evolve.
+2. For every UI/UX, layout, styling, responsive, typography, visual asset, or component-design task, read `UI_UX_IMPLEMENTATION_PLAN.md`, `UI_UX_PROJECT_REFERENCE.md`, and `AI_RULES.md` completely before analyzing or proposing changes. The implementation plan is the binding record of approved design decisions; the project reference is the technical architecture map. Verify technical details against current source because the code may evolve.
 3. The user requires an explicit approval gate before **every** file change, including small CSS/SCSS, HTML, TypeScript, configuration, formatting, and generated-file changes.
 4. First inspect and analyze the relevant code. Then present a precise plan listing every file to be created, modified, deleted, moved, or renamed, the expected result, risks, and verification steps.
 5. Stop and wait for the user's explicit approval. Do not edit files, install packages, or run state-changing commands before approval.
@@ -19,3 +19,4 @@ Required workflow: **Analyze → Plan → Wait for Approval → Implement → Ve
 
 If `AI_RULES.md` is missing or cannot be read, stop and ask the user rather than guessing the rules.
 If `UI_UX_PROJECT_REFERENCE.md` is missing or cannot be read for a UI/UX task, stop and ask the user rather than assuming the design architecture.
+If `UI_UX_IMPLEMENTATION_PLAN.md` is missing or cannot be read for a UI/UX task, stop and ask the user rather than assuming or inventing design decisions.
