@@ -3,28 +3,40 @@
 
 .category-section .product-card {
   border: none !important;
+  display: flex;
+  flex-direction: column;
 }
 
-// تصميم الاسم والسعر داخل البطاقة
+// Keep product names and prices aligned across cards.
 .category-section .card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
   padding: 0.9rem 0.5rem 1rem;
 
-  // اسم المنتج
   > p {
+    display: -webkit-box;
+    min-height: 2.8em;
+    max-width: 100%;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
     font-family: $fm-nunito;
     font-size: 0.85rem;
     font-weight: 600;
     line-height: 1.4;
     color: $heading-color;
-    margin-bottom: 0.6rem;
+    margin: 0 0 0.6rem;
   }
 
-  // السعر: رقم داكن بارز بدون خلفية
   .price-tag {
     display: inline-flex;
     align-items: baseline;
     justify-content: center;
     gap: 0.25rem;
+    margin-top: auto;
     background: transparent;
     padding: 0;
     border-radius: 0;
@@ -42,8 +54,55 @@
   }
 }
 
-/* Product collection responsive grid */
-.category-section .product-section { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin:0; }
-.category-section .product-section>.card-container { width:auto; max-width:none; padding:0; }
-@media(max-width:991px) { .category-section .product-section { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; } }
-@media(max-width:575px) { .category-section .product-section { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+/* Flexible rows keep incomplete final rows centered. */
+.category-section .product-section {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.category-section .product-section > .card-container {
+  box-sizing: border-box;
+  flex: 0 1 calc((100% - 72px) / 4);
+  width: auto;
+  max-width: 280px;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 991px) {
+  .category-section .product-section {
+    gap: 18px;
+  }
+
+  .category-section .product-section > .card-container {
+    flex-basis: calc((100% - 36px) / 3);
+  }
+}
+
+@media (max-width: 575px) {
+  .category-section .product-section {
+    gap: 12px;
+  }
+
+  .category-section .product-section > .card-container {
+    flex-basis: calc((100% - 12px) / 2);
+    max-width: 240px;
+  }
+
+  .category-section .card-body {
+    padding: 0.75rem 0.35rem 0.9rem;
+
+    > p {
+      font-size: 0.8rem;
+    }
+
+    .price-tag {
+      font-size: 0.98rem;
+    }
+  }
+}
