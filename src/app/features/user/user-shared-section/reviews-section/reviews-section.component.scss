@@ -1,29 +1,13 @@
 @use "variable" as vars;
 
-.reviews-section { 
-  .section-title {
-    color: vars.$primary-color;
-    text-align: center; 
-  }
-
-  .section-subtitle {
-    font-size: 1rem;
-    color: vars.$primary-color;
-  }
-
-  .review-box {
-    border-bottom: 1px solid vars.$primary-color;
-     color: vars.$secondary-color;
-
-    .stars {
-      color: #ffa500;
-    }
-  }
-
-  .delivery-info {
-    h5 {
-      margin-bottom: 0.5rem;
-          color: vars.$secondary-color;
-    }
-  }
-}
+.reviews-section { padding:clamp(48px,7vw,88px) 0!important; background:#fff; }
+.reviews-section .section-title { margin-bottom:12px; color:#202020; font-size:clamp(1.5rem,2.5vw,2rem); font-weight:600; }
+.reviews-section .section-subtitle { margin-bottom:36px!important; color:#777; line-height:1.8; }
+.reviews-section .review-box { min-height:112px; padding:22px!important; border:1px solid #eaeaea; border-radius:4px!important; background:#fff; box-shadow:none!important; color:#555; }
+.reviews-section .review-box img { flex:0 0 40px; object-fit:contain; }
+.reviews-section .review-box h5 { color:#202020; font-size:1rem; }
+.reviews-section .review-box small { color:#777; line-height:1.7; }
+.reviews-section .stars { letter-spacing:2px; font-size:.95rem; }
+.reviews-section .delivery-info { margin-top:38px!important; padding:28px 18px; background:#f7f7f7; }
+.reviews-section .delivery-info h5 { margin-bottom:10px; color:#202020; font-weight:600; }
+.reviews-section .delivery-info p,.reviews-section .delivery-info small { color:#777; }
