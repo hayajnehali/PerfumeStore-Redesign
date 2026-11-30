@@ -76,3 +76,65 @@
     min-height: 26px;
   }
 }
+
+
+/* Phase 1: consistent delivery message and social-link alignment */
+.header__top .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 20px;
+  row-gap: 8px;
+}
+
+.header__top .container > div:first-child {
+  min-width: 0;
+}
+
+.header__top h1 {
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.header__top h1 img {
+  flex: 0 0 auto;
+}
+
+.header__top .container > div:last-child {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 14px !important;
+}
+
+.header__top a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+@media (max-width: 575.98px) {
+  .header__top .container {
+    justify-content: center;
+    column-gap: 12px;
+    row-gap: 7px;
+    text-align: center;
+  }
+
+  .header__top .container > div:first-child,
+  .header__top .container > div:last-child {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .header__top h1 {
+    justify-content: center;
+    font-size: 0.72rem !important;
+  }
+
+  .header__top .container > div:last-child {
+    gap: 16px !important;
+  }
+}
