@@ -8,7 +8,7 @@
 }
 
 // Keep product names and prices aligned across cards.
-.category-section .card-body {
+.category-section .product-card > .card-body {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -94,7 +94,7 @@
     max-width: 240px;
   }
 
-  .category-section .card-body {
+  .category-section .product-card > .card-body {
     padding: 0.75rem 0.35rem 0.9rem;
 
     > p {
