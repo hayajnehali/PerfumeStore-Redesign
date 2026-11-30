@@ -188,3 +188,183 @@ For every specific task, inspect the exact templates, styles, shared usages, and
 - **Modern Minimal approved:** white `#FFFFFF`, light gray `#F7F7F7`, primary text `#202020`, secondary text `#777777`, borders `#EAEAEA`, and dark primary buttons `#202020`.
 - **Homepage composition approved:** hero, product collections, inquiries, reviews, and simple footer.
 - This document is the durable record of those decisions. Do not alter approved decisions without the user's explicit direction and a documented approval.
+
+
+---
+
+## 13. Approved homepage improvement roadmap
+
+> **Approval status:** The user approved this roadmap and its execution method on 2026-12-01.
+> **Target:** Existing storefront homepage only.
+> **Design direction:** Modern Minimal, as defined above.
+> **Execution mode:** All listed phases are approved as the overall roadmap, but they must be executed sequentially with a user review and acceptance gate after every phase.
+> **Important:** This roadmap records scope and acceptance criteria. It is not permission to begin every phase automatically or to edit all listed files at once.
+
+### 13.1 Binding user decisions
+
+The following decisions are approved and must not be re-opened without a new user request:
+
+1. **Product collection layout:** use a flexible, visually balanced responsive product grid. Do not force a fixed four-column layout at every desktop width.
+2. **Execution approach:** prepare the full roadmap, then implement one phase at a time. After each phase, inspect and verify the result, present it to the user, and wait for explicit acceptance before starting the next phase.
+3. **Design system:** retain the Modern Minimal direction and the approved palette in Sections 2–3.
+4. **Functional preservation:** preserve live data, product ordering/business behavior, existing interactions, links, and application workflows.
+5. **No silent scope expansion:** if a phase requires files or changes outside its approved file-level plan, stop and request separate approval.
+
+### 13.2 Roadmap scope and phase order
+
+The overall roadmap contains six phases, in this exact order:
+
+#### Phase 1 — Header and Navbar
+
+Initial candidate files (must be re-verified against current source before the phase plan is presented):
+- `src/app/features/user/layout/user-layout/user-layout.component.scss`
+- `src/app/shared/component/navbar/navbar.component.scss`
+- `src/app/shared/component/top-header/top-bar.component.scss`
+
+Goals:
+- Correct unintended navigation wrapping, including a single category appearing alone on a second row where this is caused by spacing or flex sizing.
+- Balance category spacing and typography against the available container width.
+- Review total header height and the alignment of logo, search, language, and cart areas.
+- Preserve all current navigation items, links, menu behavior, search, cart, language switching, and the existing mobile navigation behavior.
+- Do not hide categories or alter route/navigation behavior to make the layout fit.
+
+Acceptance criteria:
+- Desktop navigation is visually balanced and does not create an unintended isolated second row.
+- Header regions align consistently and do not consume excessive vertical space.
+- No item or functional control is lost.
+- Tablet/mobile behavior remains usable and is checked in both Arabic RTL and English LTR.
+
+#### Phase 2 — Hero Slider
+
+Initial candidate file:
+- `src/app/features/user/layout/slider-home/slider-home.component.scss`
+
+Goals:
+- Improve balance between the existing hero image and text content.
+- Refine content positioning, sizing, spacing, and readability.
+- Verify image sizing and cropping so the product/perfume subject is not unintentionally cut off or distorted.
+- Refine existing slider controls and indicators without changing slide data or slider behavior.
+
+Acceptance criteria:
+- Image and copy have a clear visual hierarchy at desktop, tablet, and mobile widths.
+- Existing images remain intact and display without distortion or unintended cropping.
+- Existing slide navigation and interactions continue to work.
+- Text remains readable in RTL and LTR.
+
+#### Phase 3 — Product Collections and Cards
+
+Initial candidate file:
+- `src/app/features/user/user-shared-section/product-collection-section/product-collection-section.component.scss`
+
+Goals:
+- Implement a flexible grid that responds to available width and actual item count.
+- Review layouts containing 5, 6, 7, and 8 products, including incomplete final rows.
+- Keep card widths and spacing visually balanced; do not stretch a lone final card unnaturally or leave avoidable large gaps.
+- Standardize image-area proportions, card alignment, product-name readability, and price placement.
+- Inspect image behavior per the actual product assets; do not apply `object-fit: cover` indiscriminately where showing the entire product image is important.
+- Review vertical spacing between collection sections and avoid double spacing from component styles plus Bootstrap utilities.
+
+Acceptance criteria:
+- Grid columns adapt to available width rather than remaining fixed at four for every desktop size.
+- Tested item counts produce balanced rows and consistent card dimensions.
+- Product images are not distorted or unintentionally cropped.
+- Names and prices remain readable and aligned.
+- Existing product data, ordering, click targets, and interactions remain unchanged.
+
+#### Phase 4 — Inquiries and Reviews
+
+Initial candidate files:
+- `src/app/features/user/user-shared-section/inquiries-section/inquiries-section.component.scss`
+- `src/app/features/user/user-shared-section/reviews-section/reviews-section.component.scss`
+
+Goals:
+- Organize existing contact methods, icons, headings, and supporting copy.
+- Improve the visual separation and hierarchy of contact/offer content without inventing new content.
+- Balance existing review sources and improve spacing around review content.
+- Present existing delivery information clearly.
+- Preserve all existing contact details, review data, external links, and interactions.
+
+Acceptance criteria:
+- Contact methods are easy to scan and visually consistent.
+- Review content and delivery information have clear hierarchy.
+- No contact value, review, link, or existing behavior is changed or removed.
+- Layout remains readable in desktop/tablet/mobile and RTL/LTR.
+
+#### Phase 5 — Footer
+
+Initial candidate file:
+- `src/app/shared/component/footer/footer.component.scss`
+
+Goals:
+- Improve grouping and alignment of existing footer links and information.
+- Refine language, payment, and copyright areas.
+- Use consistent spacing and readable typography.
+- Preserve existing links, language controls, payment information, and behavior.
+
+Acceptance criteria:
+- Footer information has a clear hierarchy and consistent alignment.
+- All existing links and controls remain available and functional.
+- Footer remains usable at all supported widths and in both directions.
+
+#### Phase 6 — Full-page verification
+
+This phase is a verification phase, not pre-approved permission for additional code changes.
+
+Verification matrix:
+- Desktop at more than one viewport width.
+- Tablet and mobile.
+- Arabic RTL and English LTR.
+- Header/navigation wrapping and controls.
+- Hero image sizing, cropping, and slide interactions.
+- Product grids with 5, 6, 7, and 8 items where the live page or safe test setup permits.
+- Product image integrity, names, prices, and card alignment.
+- Inquiries, reviews, footer, links, and interactive controls.
+- Horizontal overflow, text clipping, spacing consistency, and touch target usability.
+- Angular build and applicable project checks, where the environment and permissions permit.
+- Final diff review against the approved file lists.
+
+Any issue discovered that requires code changes beyond the approved phase scope must be documented and presented as a separate plan for approval. Do not silently include fixes in Phase 6.
+
+### 13.3 Mandatory phase gate
+
+For **each** phase, every AI agent must follow this exact sequence:
+
+1. Read the required project documents completely: `AI_RULES.md`, `AGENTS.md`, `UI_UX_IMPLEMENTATION_PLAN.md`, and `UI_UX_PROJECT_REFERENCE.md`.
+2. Inspect the current branch, current source, exact templates/styles, shared usages, responsive rules, and relevant global styles.
+3. Verify the candidate file list. The candidate list above is not final authorization; report any difference found.
+4. Present a phase-specific plan that names every file to be created, modified, deleted, moved, or renamed.
+5. For each file, explain the intended change, expected visual result, risks, dependencies, and verification method.
+6. Wait for the user's explicit approval of that exact phase plan. Roadmap approval does not replace phase-level approval.
+7. Implement only the approved files and changes for that phase.
+8. Inspect the complete diff and verify that no unrelated or prohibited changes occurred.
+9. Run available checks and perform visual verification where possible. Clearly distinguish verified results from assumptions or checks that could not be run.
+10. Present screenshots/results, exact changed files, test/build outcomes, and remaining limitations to the user.
+11. Stop. Do not start the next phase until the user explicitly accepts the current phase result.
+
+If the user requests changes to the current phase after review, prepare a precise follow-up plan and obtain approval before editing. Do not treat feedback as automatic authorization to make edits.
+
+### 13.4 Global implementation constraints for this roadmap
+
+- Initial implementation scope is limited to the eight candidate SCSS files listed in Phases 1–5.
+- Candidate files must be rechecked against current source before each phase; do not assume paths or selectors are unchanged.
+- No HTML, TypeScript, API, DTO, model, service, route, guard, authentication, data, business-logic, or dependency changes are included in this roadmap.
+- If CSS/SCSS alone cannot safely achieve an approved result, stop and explain the smallest additional scope required. Obtain separate explicit approval before changing the scope.
+- Do not introduce mock data, hard-coded product content, replacement images, new fonts, new dependencies, or new brand colors.
+- Do not activate commented-out homepage sections, change section order, or change homepage composition.
+- Keep the original `GhorabTech` repository untouched.
+- Do not commit, push, create a pull request, merge, or deploy unless the user explicitly authorizes that exact repository action.
+
+### 13.5 Phase status tracking
+
+Update this table only when the corresponding work has actually occurred and is supported by verifiable evidence. Do not mark a phase complete merely because it was planned or approved.
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1 | Header and Navbar | Not started |
+| 2 | Hero Slider | Not started |
+| 3 | Product Collections and Cards | Not started |
+| 4 | Inquiries and Reviews | Not started |
+| 5 | Footer | Not started |
+| 6 | Full-page verification | Not started |
+
+**Current state:** Roadmap approved and documented. No implementation phase is approved or started by this roadmap alone.
