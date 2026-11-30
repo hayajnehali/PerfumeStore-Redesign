@@ -1,11 +1,11 @@
 @use "variable" as *;
 @use "sass:color";
 
-.custom-navigation { position:relative; z-index:1000; margin-top:0!important; padding:12px 0 14px; border-top:1px solid #f0f0f0; font-family:$fm-nunito; }
-.custom-navigation .nav-container { gap:clamp(18px,3vw,42px)!important; flex-wrap:wrap; }
-.custom-dropdown { position:relative; padding:5px 0; }
-.custom-dropdown .dropdown-trigger { display:flex; align-items:center; gap:8px; padding:6px 2px; cursor:pointer; }
-.custom-dropdown .dropdown-trigger .nav-text { color:#333; font-size:.85rem; font-weight:600; opacity:1; transition:color .2s ease; }
+.custom-navigation { position:relative; z-index:1000; margin-top:0!important; padding:8px 0 10px; border-top:1px solid #f0f0f0; font-family:$fm-nunito; }
+.custom-navigation .nav-container { max-width:100%; padding-inline:12px; column-gap:clamp(12px,1.8vw,24px)!important; row-gap:2px; flex-wrap:wrap; }
+.custom-dropdown { position:relative; padding:4px 0; flex:0 1 auto; }
+.custom-dropdown .dropdown-trigger { display:flex; align-items:center; gap:7px; padding:5px 2px; cursor:pointer; }
+.custom-dropdown .dropdown-trigger .nav-text { color:#333; font-size:.84rem; font-weight:600; opacity:1; transition:color .2s ease; }
 .custom-dropdown .dropdown-trigger .custom-arrow { width:5px; height:5px; margin-top:-3px; border-right:1px solid #777; border-bottom:1px solid #777; transform:rotate(45deg); transition:transform .2s ease; }
 .custom-dropdown .custom-menu-panel { position:absolute; top:100%; inset-inline-start:0; min-width:220px; padding:8px; background:#fff; border:1px solid #eaeaea; border-radius:4px; box-shadow:0 12px 30px rgba(0,0,0,.07); opacity:0; visibility:hidden; transform:translateY(6px); transition:opacity .2s,visibility .2s,transform .2s; }
 .custom-dropdown .menu-scroll-container { max-height:300px; overflow-y:auto; }
@@ -37,4 +37,14 @@
 .modern-mobile-sidebar .cart-floating-badge { position:absolute; top:-8px; inset-inline-start:14px; padding:2px 6px; color:#202020; background:#fff; border-radius:20px; font-size:.65rem; }
 .modern-mobile-sidebar .cart-total-badge { font-size:.82rem; font-weight:600; }
 .modern-mobile-sidebar .sidebar-action-home { display:flex; justify-content:space-between; align-items:center; padding:12px; color:#202020; text-decoration:none; border:1px solid #eee; border-radius:4px; }
+@media (max-width: 991px) and (min-width: 768px) {
+  .custom-navigation .nav-container {
+    column-gap: 12px !important;
+  }
+
+  .custom-dropdown .dropdown-trigger .nav-text {
+    font-size: 0.8rem;
+  }
+}
+
 @media(prefers-reduced-motion:reduce) { .custom-dropdown .custom-menu-panel,.custom-dropdown .custom-arrow { transition:none; } }
