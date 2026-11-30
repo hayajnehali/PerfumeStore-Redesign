@@ -41,3 +41,9 @@
     }
   }
 }
+
+/* Product collection responsive grid */
+.category-section .product-section { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin:0; }
+.category-section .product-section>.card-container { width:auto; max-width:none; padding:0; }
+@media(max-width:991px) { .category-section .product-section { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; } }
+@media(max-width:575px) { .category-section .product-section { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
