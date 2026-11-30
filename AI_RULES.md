@@ -122,13 +122,27 @@ Keep changes focused and consistent with the existing architecture. Avoid unnece
 
 ## 8. UI and design principles
 
-The target direction is a refined, luxury perfume-store experience. The final brand name, logo, palette, and detailed visual direction must be confirmed by the user rather than assumed.
+**The only approved visual direction is Modern Minimal.** This decision is recorded in `UI_UX_IMPLEMENTATION_PLAN.md` and must not be replaced, blended with, or reinterpreted as another style.
+
+Approved visual foundation:
+- Main surface: white `#FFFFFF`.
+- Alternate section surface: light gray `#F7F7F7`.
+- Primary text: `#202020`.
+- Secondary text: `#777777`.
+- Borders/dividers: `#EAEAEA`.
+- Primary buttons: black/dark `#202020`, with clear readable text.
+- Use restrained typography, generous but purposeful spacing, clear hierarchy, simple geometry, and consistent product imagery.
+
+Do not introduce luxury-editorial, dark-luxury, gold-accent, ornate, glossy, ornamental, or unnecessarily animated styling. Do not add decorative effects merely to make a section look more elaborate.
+
+The approved storefront homepage composition retains the existing hero slider, product collections, inquiries, reviews, and simple footer. Do not activate currently commented-out sections or change page composition unless the user approves a separate page-specific plan.
 
 - Build responsive layouts for mobile, tablet, and desktop.
-- Respect the application's existing language and direction behavior; support RTL/LTR where the application requires it.
+- Preserve the application's existing language and direction behavior; support Arabic RTL and English LTR.
 - Use semantic HTML and accessible controls, labels, focus states, and appropriate contrast.
 - Maintain consistent spacing, typography, component behavior, and visual hierarchy.
 - Prefer Bootstrap utilities and existing project styles where appropriate.
+- The brand/store name, final logo, font pairing, photography/art direction, and page-specific detailed compositions are **not yet approved**. Do not invent or finalize them.
 - Do not introduce decorative assets, external services, or third-party fonts without checking their impact and obtaining approval when they add dependencies or external requests.
 
 ## 9. SCSS and styling rules

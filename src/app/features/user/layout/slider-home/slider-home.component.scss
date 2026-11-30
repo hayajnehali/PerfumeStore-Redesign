@@ -3,8 +3,9 @@
 /* Modern Minimal hero */
 .hero-slider { position:relative; width:100%; height:min(76vh,760px); min-height:460px; overflow:hidden; background:#f7f7f7; }
 .hero-swiper,.hero-slide { width:100%; height:100%; }
-.slide-bg,.slide-bg app-image,.slide-bg img { position:absolute; inset:0; width:100%; height:100%; }
-.slide-bg img { object-fit:cover; object-position:center; animation:heroImage 12s ease-out both; }
+.slide-bg,.slide-bg app-image { position:absolute; inset:0; width:100%; height:100%; }
+/* app-image owns its internal <img>; this narrowly scoped deep selector crosses Angular's view boundary. */
+:host ::ng-deep .slide-bg app-image img { display:block; object-fit:cover; object-position:center; animation:heroImage 12s ease-out both; }
 .slide-shape { display:none; }
 .slide-content { position:absolute; inset:0; z-index:2; display:flex; align-items:center; padding:clamp(24px,7vw,100px); pointer-events:none; }
 .slide-text-card { max-width:min(560px,52vw); padding:clamp(24px,4vw,52px); background:rgba(255,255,255,.9); color:#202020; pointer-events:auto; }
@@ -40,4 +41,4 @@
  .slide-counter { display:none; }
  .hero-swiper::part(button-prev),.hero-swiper::part(button-next) { display:none; }
 }
-@media(prefers-reduced-motion:reduce) { .slide-bg img { animation:none; } .social-link { transition:none; } }
+@media(prefers-reduced-motion:reduce) { :host ::ng-deep .slide-bg app-image img { animation:none; } .social-link { transition:none; } }

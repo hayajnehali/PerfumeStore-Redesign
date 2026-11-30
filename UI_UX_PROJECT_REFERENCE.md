@@ -2,7 +2,7 @@
 
 > **Purpose:** A design-architecture map for AI assistants. Read this document before analyzing, proposing, or implementing any UI/UX task.
 > **Repository:** `hayajnehali/PerfumeStore-Redesign`
-> **Inspected baseline:** `main` at `e4e70196187f1d9410a212e0fc363152b048c935`.
+> **Inspected baseline:** `main` at `f387f3f513a791eb92fc30493cce364264426de6`.
 > **Evidence labels:** **Verified** = confirmed in repository source/config; **Observed** = visible pattern or issue in inspected source; **Needs inspection** = verify the exact implementation before relying on it.
 
 ## 1. Mandatory use and precedence
@@ -15,7 +15,7 @@ For every layout, visual design, styling, responsive, typography, asset, or UI-c
 4. Inspect the current source files relevant to the requested page/component and search their usages.
 5. Verify documented facts against current source; code may evolve and is authoritative for current implementation.
 
-`AI_RULES.md` and explicit user instructions define policy and scope. This document describes the observed design architecture; it does not grant permission to edit files or override the strict UI-only boundary.
+Explicit user instructions and `AI_RULES.md` define policy and scope. `UI_UX_IMPLEMENTATION_PLAN.md` is the binding source for approved visual decisions. This document describes the technical design architecture; it does not grant permission to edit files or override the strict UI-only boundary.
 
 ## 2. Project purpose and design direction
 
@@ -28,15 +28,25 @@ For every layout, visual design, styling, responsive, typography, asset, or UI-c
 
 Shared UI components, services, models, localization files, and assets support both areas.
 
-### 2.2 Intended visual direction
+### 2.2 Approved visual direction
 
-**Verified policy:** `AI_RULES.md` describes the target as a refined, luxury perfume-store experience.
+**Verified decision:** The only approved direction is **Modern Minimal**, as defined in `UI_UX_IMPLEMENTATION_PLAN.md`. The previous luxury direction is superseded and must not be reused or blended into new work.
 
-**Not decided — never assume approval:** final brand/store name, logo, exact palette, font pairing, photography direction, and final page compositions. Existing assets/tokens are the current implementation, not approved final brand decisions. Present options and ask when a design decision is needed.
+The approved core palette is:
+- Main surface: `#FFFFFF`
+- Alternate section surface: `#F7F7F7`
+- Primary text: `#202020`
+- Secondary text: `#777777`
+- Borders/dividers: `#EAEAEA`
+- Primary buttons: `#202020`
+
+Do not introduce gold accents, dark-luxury palettes, ornate details, glossy effects, or unnecessary decoration.
+
+**Still undecided — never assume approval:** final brand/store name, logo, font pairing, photography/art direction, and detailed page-specific compositions. Existing assets and SCSS tokens describe the current implementation; they do not automatically become approved brand decisions. The approved palette above is the exception and must be treated as fixed.
 
 ### 2.3 Design objectives
 
-For approved work, aim for a coherent premium retail experience, strong product imagery and hierarchy, consistent spacing/typography/controls, responsive layouts, correct Arabic RTL and English LTR, accessible semantic markup, visible focus states, readable contrast, and touch-friendly controls. These are goals, not permission to change workflows or business behavior.
+For approved work, aim for a clean storefront with clear hierarchy, restrained typography, purposeful spacing, consistent product imagery, simple components, responsive layouts, correct Arabic RTL and English LTR, accessible semantic markup, visible focus states, readable contrast, and touch-friendly controls. These are visual objectives, not permission to change page composition, workflows, or business behavior.
 
 ## 3. Technology and rendering baseline
 
@@ -329,7 +339,7 @@ Verified in `src/assets/sass/_variable.scss`:
 | `$accent-gold` | `#d4af37` |
 | `$line-color` | `#ddd` |
 
-The same file defines status/action colors (success, danger, warning, info, blue, orange, amber, indigo, purple, cyan, teal, red) and gray-scale tokens. Inspect usage before changing or consolidating tokens. These are current values, not an approved final brand palette.
+The same file defines status/action colors (success, danger, warning, info, blue, orange, amber, indigo, purple, cyan, teal, red) and gray-scale tokens. Inspect usage before changing or consolidating tokens. These are legacy/current implementation tokens, not the approved Modern Minimal palette. Do not reintroduce the gold token or any other legacy token into the new storefront direction merely because it exists; use the approved palette in `UI_UX_IMPLEMENTATION_PLAN.md`.
 
 ### 9.2 Fonts
 
