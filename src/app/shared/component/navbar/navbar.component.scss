@@ -282,3 +282,48 @@
     transition: none;
   }
 }
+
+
+/* Phase 1: prevent desktop category labels from wrapping */
+.custom-navigation {
+  padding: 10px 0 12px;
+}
+
+.custom-navigation .nav-container {
+  width: 100%;
+  gap: clamp(10px, 1.8vw, 26px) !important;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+.custom-navigation .custom-dropdown {
+  flex: 0 1 auto;
+}
+
+.custom-navigation .dropdown-trigger {
+  white-space: nowrap;
+}
+
+.custom-navigation .dropdown-trigger .nav-text {
+  font-size: 0.83rem;
+}
+
+@media (min-width: 992px) {
+  .custom-navigation .nav-container {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: clamp(8px, 1.2vw, 18px) !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .custom-navigation .nav-container {
+    justify-content: center;
+    column-gap: 16px !important;
+    row-gap: 2px;
+  }
+
+  .custom-navigation .dropdown-trigger .nav-text {
+    font-size: 0.8rem;
+  }
+}
