@@ -69,19 +69,14 @@
 .cart-item {
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
-  grid-template-areas:
-    "image details"
-    "image quantity";
   align-items: center;
   column-gap: 14px;
-  row-gap: 10px;
   padding: 16px 0;
   border-bottom: 1px solid #eaeaea;
 }
 
 .item-img-container {
-  grid-area: image;
-  align-self: start;
+  align-self: center;
   width: 76px;
   height: 92px;
   overflow: hidden;
@@ -98,8 +93,9 @@
 }
 
 .item-details {
-  grid-area: details;
-  align-self: end;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-width: 0;
 
   h3 {
@@ -116,47 +112,56 @@
   }
 
   .item-price {
-    margin-bottom: 7px !important;
+    margin-bottom: 10px !important;
     color: #202020;
     font-size: var(--fs-meta, .875rem);
     font-weight: 700;
     line-height: 1.4;
   }
+}
 
-  .remove-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 0;
-    color: #777;
-    background: transparent;
-    border: 0;
-    cursor: pointer;
-    font-size: var(--fs-meta, .875rem);
-    font-weight: 500;
-    text-align: start;
-    transition: color .18s ease;
+.item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  min-width: 0;
+}
 
-    &:hover {
-      color: #202020;
-    }
+.remove-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  color: #777;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: var(--fs-meta, .875rem);
+  font-weight: 500;
+  text-align: start;
+  transition: color .18s ease;
 
-    &:focus-visible {
-      border-radius: 2px;
-      outline: 2px solid #202020;
-      outline-offset: 3px;
-    }
+  &:hover {
+    color: #202020;
+  }
+
+  &:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid #202020;
+    outline-offset: 3px;
   }
 }
 
 .qty-box {
-  grid-area: quantity;
   display: inline-flex;
+  flex: 0 0 auto;
   flex-direction: row;
   align-items: center;
-  justify-content: flex-start;
-  justify-self: start;
-  gap: 10px;
+  justify-content: center;
+  gap: 8px;
   direction: ltr;
   color: #202020;
   font-size: var(--fs-meta, .875rem);
@@ -290,7 +295,6 @@
   .cart-item {
     grid-template-columns: 64px minmax(0, 1fr);
     column-gap: 10px;
-    row-gap: 8px;
     padding: 13px 0;
   }
 
@@ -303,8 +307,16 @@
     font-size: var(--fs-meta, .875rem);
   }
 
+  .item-details .item-price {
+    margin-bottom: 8px !important;
+  }
+
+  .item-actions {
+    gap: 8px 10px;
+  }
+
   .qty-box {
-    gap: 8px;
+    gap: 6px;
 
     button {
       flex-basis: 32px;
@@ -315,7 +327,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .item-details .remove-button,
+  .remove-button,
   .qty-box button,
   .cart-actions .btn-primary,
   .cart-actions .clear-cart-button {
