@@ -1,6 +1,7 @@
 :host {
   display: block;
   min-height: 0;
+  height: calc(100% - 54px);
   color: #302a24;
   font-family: "Tajawal", sans-serif;
 }
