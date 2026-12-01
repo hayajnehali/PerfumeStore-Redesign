@@ -68,16 +68,22 @@
 
 .cart-item {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) 36px;
+  grid-template-columns: 76px minmax(0, 1fr);
+  grid-template-areas:
+    "image details"
+    "image quantity";
   align-items: center;
-  gap: 12px;
-  padding: 15px 0;
+  column-gap: 14px;
+  row-gap: 10px;
+  padding: 16px 0;
   border-bottom: 1px solid #eaeaea;
 }
 
 .item-img-container {
-  width: 72px;
-  height: 84px;
+  grid-area: image;
+  align-self: start;
+  width: 76px;
+  height: 92px;
   overflow: hidden;
   background: #f7f7f7;
   border: 1px solid #eaeaea;
@@ -92,6 +98,8 @@
 }
 
 .item-details {
+  grid-area: details;
+  align-self: end;
   min-width: 0;
 
   h3 {
@@ -100,8 +108,8 @@
     overflow: hidden;
     color: #202020;
     font-size: var(--fs-control, 1rem);
-    font-weight: 600;
-    line-height: 1.4;
+    font-weight: 700;
+    line-height: 1.35;
     overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -142,21 +150,31 @@
 }
 
 .qty-box {
-  display: flex;
-  flex-direction: column;
+  grid-area: quantity;
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
+  justify-content: flex-start;
+  justify-self: start;
+  gap: 10px;
+  direction: ltr;
   color: #202020;
   font-size: var(--fs-meta, .875rem);
   font-weight: 700;
 
+  span {
+    min-width: 22px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
   button {
     display: inline-flex;
+    flex: 0 0 34px;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     padding: 0;
     color: #202020;
     background: #fff;
@@ -270,23 +288,29 @@
   }
 
   .cart-item {
-    grid-template-columns: 64px minmax(0, 1fr) 34px;
-    gap: 9px;
-    padding: 12px 0;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 8px;
+    padding: 13px 0;
   }
 
   .item-img-container {
     width: 64px;
-    height: 76px;
+    height: 80px;
   }
 
   .item-details h3 {
     font-size: var(--fs-meta, .875rem);
   }
 
-  .qty-box button {
-    width: 28px;
-    height: 28px;
+  .qty-box {
+    gap: 8px;
+
+    button {
+      flex-basis: 32px;
+      width: 32px;
+      height: 32px;
+    }
   }
 }
 
