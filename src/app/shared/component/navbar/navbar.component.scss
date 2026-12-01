@@ -311,3 +311,198 @@
     transition: none;
   }
 }
+
+/* Mobile side navigation visual refinement */
+.modern-mobile-sidebar {
+  padding: 18px 16px 22px;
+  color: #302a24;
+  background: #fff;
+  font-family: "Tajawal", sans-serif;
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.modern-mobile-sidebar button,
+.modern-mobile-sidebar input,
+.modern-mobile-sidebar a,
+.modern-mobile-sidebar .mat-expansion-panel-header {
+  font-family: inherit;
+}
+
+.modern-mobile-sidebar .sidebar-scroll-wrapper {
+  padding: 0 2px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #d8cec1 transparent;
+}
+
+.modern-mobile-sidebar .modern-expansion-panel {
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: #fff !important;
+  border: 1px solid #eee9e2;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.modern-mobile-sidebar .modern-expansion-panel.mat-expanded {
+  border-color: #d9c7ad;
+  background: #fdfcfb !important;
+}
+
+.modern-mobile-sidebar .modern-panel-header {
+  min-height: 52px !important;
+  padding: 0 14px !important;
+}
+
+.modern-mobile-sidebar .panel-title-wrapper {
+  gap: 11px;
+  color: #302a24;
+  font-family: "Tajawal", sans-serif;
+}
+
+.modern-mobile-sidebar .category-dot,
+.modern-mobile-sidebar .sub-indicator {
+  width: 6px;
+  height: 6px;
+  background: #b18b5e;
+}
+
+.modern-mobile-sidebar .panel-title-text {
+  color: #302a24;
+  font-size: .96rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.modern-mobile-sidebar .sub-links-container {
+  gap: 4px;
+  padding: 2px 12px 12px;
+}
+
+.modern-mobile-sidebar .sub-category-item {
+  gap: 10px;
+  padding: 9px 11px;
+  color: #71685e !important;
+  border-radius: 7px;
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: color .18s ease, background-color .18s ease;
+
+  &:hover,
+  &.active-sub-link {
+    color: #302a24 !important;
+    background: #f5f1eb;
+  }
+}
+
+.modern-mobile-sidebar .sidebar-action-home {
+  min-height: 50px;
+  margin-bottom: 12px;
+  padding: 11px 14px;
+  color: #302a24;
+  border-color: #eee9e2;
+  border-radius: 10px;
+  font-size: .96rem;
+  font-weight: 700;
+  transition: background-color .18s ease, border-color .18s ease;
+
+  &:hover,
+  &.active-link {
+    background: #faf7f2;
+    border-color: #e4d8c8;
+  }
+}
+
+.modern-mobile-sidebar .link-core {
+  gap: 11px;
+}
+
+.modern-mobile-sidebar .sidebar-divider {
+  margin: 18px 0;
+  border-color: #eee9e2;
+  opacity: 1;
+}
+
+.modern-mobile-sidebar .sidebar-footer-actions {
+  gap: 9px;
+}
+
+.modern-mobile-sidebar .action-item-row {
+  min-height: 48px;
+  padding: 9px 12px;
+  background: #faf8f5;
+  border: 1px solid #f0ece6;
+  border-radius: 9px;
+  transition: background-color .18s ease, border-color .18s ease;
+
+  &:hover {
+    background: #f5f1eb;
+    border-color: #e8dfd3;
+  }
+}
+
+.modern-mobile-sidebar .sidebar-cart-button {
+  min-height: 54px;
+  margin-top: 5px !important;
+  padding: 13px 15px;
+  color: #fff;
+  background: #302a24;
+  border: 1px solid #302a24;
+  border-radius: 10px;
+  font-size: .96rem;
+  font-weight: 600;
+  transition: background-color .18s ease, transform .18s ease;
+
+  &:hover {
+    background: #493d31;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #b18b5e;
+    outline-offset: 3px;
+  }
+}
+
+.modern-mobile-sidebar .cart-floating-badge {
+  min-width: 18px;
+  padding: 2px 5px;
+  color: #302a24;
+  background: #e8d7bd;
+  font-family: "Tajawal", sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.modern-mobile-sidebar .cart-total-badge {
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.modern-mobile-sidebar mat-icon,
+.modern-mobile-sidebar .material-icons,
+.modern-mobile-sidebar .material-symbols-outlined {
+  font-family: "Material Icons", "Material Symbols Outlined" !important;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  .modern-mobile-sidebar {
+    padding-inline: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern-mobile-sidebar .modern-expansion-panel,
+  .modern-mobile-sidebar .sub-category-item,
+  .modern-mobile-sidebar .sidebar-action-home,
+  .modern-mobile-sidebar .action-item-row,
+  .modern-mobile-sidebar .sidebar-cart-button {
+    transition: none;
+  }
+}
