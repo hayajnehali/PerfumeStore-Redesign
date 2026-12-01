@@ -6,7 +6,7 @@
   align-items: center;
   gap: 0.25rem; // مسافة صغيرة بين النص وأي أيقونة مستقبلاً
   color: #ef4444; // لون أحمر صريح وواضح للخطأ (Soft Red)
-  font-family: $fm-nunito;
+  font-family: var(--ff-body);
   font-size: 0.825rem; // حجم خط صغير وأنيق
   font-weight: 500;
   margin-top: 0.35rem; // مسافة بسيطة أسفل حقل الإدخال

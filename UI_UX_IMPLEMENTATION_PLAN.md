@@ -96,7 +96,7 @@ The category and About sections are commented out in the inspected homepage temp
 Do not invent or silently finalize any of the following:
 - Store/brand name and brand messaging.
 - Final logo and logo treatment.
-- Font pairing or external font loading.
+- Additional font families or external font requests beyond the approved typography pairing.
 - Photography/art direction and any new imagery.
 - Detailed page-specific compositions outside the approved homepage structure.
 - New accent colors, gradients, shadows, radii, or motion systems beyond the principles above.
@@ -481,3 +481,20 @@ The homepage redesign is complete only when:
 - The user has explicitly accepted the final result.
 
 **Current instruction to future agents:** Do not interpret the earlier SCSS-only PRs as proof that the Modern Minimal redesign is finished. Continue from the current `main` source, reassess the first three areas where needed, and follow the phase approval gate before making any implementation change.
+
+
+## 17. Approved typography and English capitalization
+
+The typography pairing is approved project-wide:
+- Arabic interface: **Tajawal**.
+- English interface: **Nunito Sans**.
+- Use Tajawal for Arabic headings and body text, and Nunito Sans for English headings and body text.
+- Select the active family from the document direction (`dir="rtl"` for Arabic and `dir="ltr"` for English) through the centralized CSS custom properties.
+- Keep the existing Google Fonts loading in `src/index.html`; do not add font dependencies or duplicate font requests.
+- Keep Material Icons, Material Symbols, and Font Awesome icon-font declarations independent from the application text families.
+
+Use one responsive type hierarchy based on the centralized `--fs-*` tokens. Semantic headings, body text, supporting text, labels, and controls should use their corresponding roles; use responsive `clamp()` values where appropriate rather than arbitrary fixed sizes.
+
+**English UI capitalization:** use Sentence case for ordinary interface text (for example, “Welcome to our store”). Do not force `uppercase` or `capitalize` through CSS. Preserve official brand names, product names, model names, abbreviations, and their supplied spelling.
+
+This typography decision changes presentation only. Do not rewrite translations, product data, dynamic API content, or other application copy as part of a typography task. CSS can remove forced capitalization but cannot reliably convert arbitrary dynamic strings into true Sentence case.

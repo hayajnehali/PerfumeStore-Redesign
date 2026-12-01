@@ -16,10 +16,8 @@
       tr {
         th {
           color: $primary-color;
-          text-transform: capitalize;
-          font:
-            400 1rem / 1.5rem Roboto,
-            sans-serif;
+          text-transform: none;
+          font: 400 1rem / 1.5rem var(--ff-body);
           font-weight: 500;
         }
       }
@@ -48,10 +46,8 @@
               h6 {
                 margin-bottom: 10px;
                 color: $primary-color;
-                text-transform: capitalize;
-                font:
-                  400 1rem / 1.5rem Roboto,
-                  sans-serif;
+                text-transform: none;
+                font: 400 1rem / 1.5rem var(--ff-body);
               }
 
               h5 {
@@ -144,7 +140,7 @@
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2px;
-    text-transform: uppercase;
+    text-transform: none;
     border: 1px solid #e1e1e1;
     padding: 14px 35px;
     display: inline-block;
@@ -156,7 +152,7 @@
 
   h6 {
     color: $heading-color;
-    text-transform: uppercase;
+    text-transform: none;
     margin-bottom: 35px;
   }
 
@@ -178,7 +174,7 @@
     button {
       color: $white-color;
       letter-spacing: 2px;
-      text-transform: uppercase;
+      text-transform: none;
       background: $heading-color;
       padding: 0 30px;
       border: none;
@@ -196,7 +192,7 @@
 
   h6 {
     color: $heading-color;
-    text-transform: uppercase;
+    text-transform: none;
     margin-bottom: 12px;
   }
 

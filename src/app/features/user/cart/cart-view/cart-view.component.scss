@@ -81,7 +81,7 @@ input[type="text"] {
       white-space: nowrap;
       
       html[dir="rtl"] & {
-        font-family: $fm-unna;
+        font-family: var(--ff-heading);
         font-size: 1rem;
       }
     }

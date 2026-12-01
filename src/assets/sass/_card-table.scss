@@ -5,7 +5,7 @@
   ._table {
     display: table;
     width: 100%;
-    text-transform: capitalize;
+    text-transform: none;
   }
   .table__img {
     max-width: 60px;
@@ -43,7 +43,7 @@
     max-height: 120px; /* ارتفاع ثابت */
     overflow-y: auto; /* Scroll عمودي */
     padding-right: 4px; /* مساحة صغيرة للسكرول */
-    text-transform: capitalize;
+    text-transform: none;
 
     small {
       display: block;
@@ -68,7 +68,7 @@
     border-radius: 3px;
     max-height: 70px; /* ارتفاع ثابت */
     overflow-y: auto; /* Scroll عمودي */
-    text-transform: capitalize;
+    text-transform: none;
     margin: 4px 0;
     small {
       display: block;
@@ -247,7 +247,7 @@
       margin-bottom: 20px;
       .total-label {
         color: $secondary-color;
-        text-transform: uppercase;
+        text-transform: none;
         font-size: 0.8rem;
         letter-spacing: 1px;
       }
@@ -266,7 +266,7 @@
       border: none;
       border-radius: 8px;
       font-weight: 600;
-      text-transform: uppercase;
+      text-transform: none;
       letter-spacing: 1px;
       margin-bottom: 12px;
       transition: transform 0.2s;

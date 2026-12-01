@@ -73,7 +73,7 @@
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 4px;
-    text-transform: uppercase;
+    text-transform: none;
     padding: 3px 0;
     position: relative;
         
@@ -161,7 +161,7 @@
 
   span {
     color: $primary-color;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 2px;
     margin-bottom: 15px;
     display: block;
