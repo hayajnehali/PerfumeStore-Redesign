@@ -3,7 +3,7 @@
   min-height: 0;
   height: calc(100% - 54px);
   color: #302a24;
-  font-family: "Tajawal", sans-serif;
+  font-family: var(--ff-body);
 }
 
 .cart-side-container {
@@ -12,7 +12,7 @@
   min-height: 0;
   height: calc(100% - 8px);
   padding: 0 20px 18px;
-  font-family: "Tajawal", sans-serif;
+  font-family: var(--ff-body);
   line-height: 1.5;
 }
 
