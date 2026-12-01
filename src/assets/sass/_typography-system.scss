@@ -19,12 +19,15 @@
   --fs-h6: clamp(0.75rem, 1vw, 1rem);
 
   // Body and supporting text
-  --fs-p: clamp(0.875rem, 1vw, 1rem);
-  --fs-small: clamp(0.75rem, 0.8vw, 0.875rem);
+  --fs-body: clamp(0.9375rem, 1vw, 1rem);
+  --fs-meta: clamp(0.75rem, 0.85vw, 0.875rem);
+  --fs-control: clamp(0.875rem, 1vw, 1rem);
+  --fs-p: var(--fs-body);
+  --fs-small: var(--fs-meta);
 
   // Form elements
   --fs-label: clamp(0.8125rem, 1vw, 0.9375rem);
-  --fs-input: clamp(0.875rem, 1vw, 1rem);
+  --fs-input: var(--fs-control);
 
   // Line heights
   --lh-heading: 1.25;
@@ -45,6 +48,12 @@
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--ff-heading);
   line-height: var(--lh-heading);
+}
+
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 h1, h2 { font-weight: 700; }

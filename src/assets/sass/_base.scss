@@ -60,24 +60,24 @@ p {
   }
 }
 .text-titel-cart-dashbord {
-  font-family: $fm-serif;
+  font-family: var(--ff-body);
   color: $primary-color;
   font-weight: 600;
   line-height: 25px;
-  text-transform: capitalize;
+  text-transform: none;
 }
 .text-titel {
-  // font-family: "serif";
+  // font-family: var(--ff-body);
   color: $primary-color;
   font-weight: 600;
   // line-height: 25px;
   margin: 2rem 0;
-  text-transform: capitalize;
+  text-transform: none;
 }
 .text-description {
-  font-family: "serif";
+  font-family: var(--ff-body);
   color: $secondary-color;
-  text-transform: capitalize;
+  text-transform: none;
   font-weight: 500;
 }
 img {
@@ -114,7 +114,7 @@ ol {
   align-items: center;
   justify-content: center;
   margin: 2rem 0;
-  font-family: "Cairo", sans-serif;
+  font-family: var(--ff-body);
 
   b {
     flex: 1;
@@ -127,7 +127,7 @@ ol {
     color: $primary-color;
     text-align: center;
     // white-space: nowrap;
-    font-family: "math";
+    font-family: var(--ff-body);
     font-weight: lighter;
     font-size: medium;
   }
@@ -135,7 +135,7 @@ ol {
   span {
     color: $primary-color;
     font-size: 14px;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 2px;
     margin-bottom: 15px;
     display: block;
@@ -170,7 +170,7 @@ ol {
   display: inline-block;
   font-size: 13px;
   font-weight: 700;
-  text-transform: uppercase;
+  text-transform: none;
   padding: 14px 30px;
   color: $white-color;
   background: #000000;
@@ -183,7 +183,7 @@ ol {
   background: $heading-color;
   font-weight: 700;
   border: none;
-  text-transform: uppercase;
+  text-transform: none;
   display: inline-block;
   padding: 14px 30px;
 }

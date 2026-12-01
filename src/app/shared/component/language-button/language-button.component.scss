@@ -9,7 +9,7 @@
   padding: .4rem .5rem;
   border-radius: 4px;
   cursor: pointer;
-  font-family: $fm-nunito;
+  font-family: var(--ff-body);
   transition: background-color .18s ease;
 
   &:hover {
@@ -51,7 +51,7 @@
 
 :host-context(.header) .language-switcher .auth-link:lang(ar),
 :host-context(.modern-mobile-sidebar) .language-switcher .auth-link:lang(ar) {
-  font-family: $fm-unna;
+  font-family: var(--ff-heading);
   font-size: 1.05rem;
 }
 

@@ -8,7 +8,7 @@
     align-items: center;
     justify-content: center;
     margin: 2rem 0;
-    font-family: "Cairo", sans-serif;
+    font-family: var(--ff-body);
 
     b {
       flex: 1;
@@ -147,7 +147,7 @@
     font-size: 0.85rem;
     font-weight: 600;
     color: V.$heading-color-2;
-    text-transform: capitalize;
+    text-transform: none;
     letter-spacing: 0.4px;
     text-decoration: none;
     background: V.$white-color;

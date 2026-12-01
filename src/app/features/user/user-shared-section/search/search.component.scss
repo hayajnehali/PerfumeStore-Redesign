@@ -17,7 +17,7 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  font-family: $fm-nunito;
+  font-family: var(--ff-body);
 }
 
 :host-context(.header) .modern-search-box,

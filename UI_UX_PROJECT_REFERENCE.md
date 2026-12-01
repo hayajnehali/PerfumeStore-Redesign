@@ -42,7 +42,7 @@ The approved core palette is:
 
 Do not introduce gold accents, dark-luxury palettes, ornate details, glossy effects, or unnecessary decoration.
 
-**Still undecided — never assume approval:** final brand/store name, logo, font pairing, photography/art direction, and detailed page-specific compositions. Existing assets and SCSS tokens describe the current implementation; they do not automatically become approved brand decisions. The approved palette above is the exception and must be treated as fixed.
+**Still undecided — never assume approval:** final brand/store name, logo, photography/art direction, and detailed page-specific compositions. Existing assets and SCSS tokens describe the current implementation; they do not automatically become approved brand decisions. The approved palette above is the exception and must be treated as fixed.
 
 ### 2.3 Design objectives
 
@@ -343,18 +343,21 @@ The same file defines status/action colors (success, danger, warning, info, blue
 
 ### 9.2 Fonts
 
-Verified:
-- `_variable.scss` defines `$fm-unna: "Unna", serif` and `$fm-nunito: "Nunito Sans", sans-serif`.
-- `_typography-system.scss` defines responsive font-size variables `--fs-h1` through `--fs-h6`, body/small, label/input, line-height, and dashboard KPI scales.
-- Its body family is `"Tajawal", sans-serif`; heading family is generic `sans-serif`.
-- `src/index.html` loads Nunito Sans, Material Icons, Material Symbols Outlined, and Font Awesome 6.5.1 from external CDNs.
-- `_fonts.scss` is a comment-only note about externally loaded fonts in the inspected version.
+Approved typography pairing:
+- Arabic: **Tajawal** for headings and body text.
+- English: **Nunito Sans** for headings and body text.
+- `src/index.html` already loads both families from Google Fonts, alongside Material Icons, Material Symbols Outlined, and Font Awesome 6.5.1. Reuse these existing requests; do not add duplicate font links or dependencies.
+- `_typography-system.scss` defines the responsive heading, body, supporting-text, label, control, and dashboard KPI scales using CSS custom properties and `clamp()`.
+- `:root[dir="ltr"]` selects Nunito Sans; the default direction selects Tajawal. Keep icon-font declarations independent of these application text families.
+- Legacy Sass font variables in `_variable.scss` are compatibility aliases to the centralized direction-aware CSS custom properties, not separate approved font choices.
 
-**Observed mismatch:** Tajawal and Unna are referenced by styles/tokens but are not among the inspected Google Fonts links in `index.html`. Verify actual browser font fallback before proposing a font-system change. Do not add external font requests/dependencies without approval.
+English ordinary UI copy uses **Sentence case**. Do not force `uppercase` or `capitalize` through CSS. Preserve the supplied spelling of official brand names, product names, model names, and abbreviations. Do not modify translation files or dynamic product/API data to change capitalization; CSS cannot reliably convert arbitrary content into true Sentence case.
 
 ### 9.3 Typography usage
 
-The typography system sets heading/body defaults and form/control sizing using CSS custom properties and `clamp()`. Prefer existing tokens where appropriate; do not introduce a competing scale without an approved design-system plan.
+The typography system sets responsive heading, body, supporting-text, label, and control roles using centralized CSS custom properties and `clamp()`. Use these tokens consistently rather than introducing competing font families or arbitrary scales. Retain component-specific sizing only where it serves a clear hierarchy and remains responsive.
+
+For ordinary English UI text, use Sentence case and avoid forced uppercase/capitalize transforms. Preserve official names and abbreviations exactly as supplied.
 
 ## 10. Global SCSS architecture
 
