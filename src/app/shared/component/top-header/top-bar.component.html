@@ -4,10 +4,18 @@
       <img src="./assets/img/icon/output-onlinepngtools.png.webp" width="35" height="23" alt="" aria-hidden="true" />
       <span>{{ "general.delivery-service" | translate }}</span>
     </p>
-    <div class="social-links" aria-label="Social media">
-      <a [href]="item.url" *ngFor="let item of links" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Social media link">
+
+    <nav class="social-links" aria-label="Social media links">
+      <a
+        *ngFor="let item of links"
+        [href]="item.url"
+        [attr.aria-label]="item.platform"
+        [title]="item.platform"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link">
         <i [class]="item.icon" aria-hidden="true"></i>
       </a>
-    </div>
+    </nav>
   </div>
 </div>
