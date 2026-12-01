@@ -21,18 +21,18 @@
         <p class="item-price mb-0">
           {{ "general.JOD" | translate }} {{ item.productVariant?.price }}
         </p>
-        <button
-          type="button"
-          class="remove-button"
-          (click)="removeItem(item.productVariantId!)"
-          aria-label="Remove item"
-        >
-          <i class="bi bi-trash3" aria-hidden="true"></i>
-          {{ "general.remove" | translate }}
-        </button>
-      </div>
+        <div class="item-actions">
+          <button
+            type="button"
+            class="remove-button"
+            (click)="removeItem(item.productVariantId!)"
+            aria-label="Remove item"
+          >
+            <i class="bi bi-trash3" aria-hidden="true"></i>
+            {{ "general.remove" | translate }}
+          </button>
 
-      <div class="qty-box" aria-label="Quantity controls">
+          <div class="qty-box" aria-label="Quantity controls">
         <button
           type="button"
           (click)="decreaseQuantity(item)"
@@ -48,6 +48,8 @@
         >
           <i class="fa-solid fa-plus" aria-hidden="true"></i>
         </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
