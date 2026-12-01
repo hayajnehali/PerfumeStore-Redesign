@@ -4,7 +4,7 @@
   position: relative;
   z-index: 1000;
   margin-top: 0;
-  padding: 7px 0 9px;
+  padding: 6px 0 8px;
   border-top: 1px solid #eaeaea;
   font-family: $fm-nunito;
 }
@@ -12,12 +12,12 @@
 .custom-navigation .nav-container {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   flex-wrap: nowrap;
-  gap: clamp(18px, 2.8vw, 42px);
+  gap: clamp(10px, 1.4vw, 22px);
   width: 100%;
   margin: 0;
-  padding: 0 12px;
+  padding: 0 8px;
   overflow-x: auto;
   list-style: none;
   scrollbar-width: none;
@@ -37,8 +37,8 @@
 .custom-dropdown .dropdown-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 2px;
+  gap: 6px;
+  padding: 7px 2px;
   color: #202020;
   background: transparent;
   border: 0;
@@ -48,7 +48,7 @@
 
 .custom-dropdown .dropdown-trigger .nav-text {
   color: #333;
-  font-size: .84rem;
+  font-size: clamp(.74rem, .8vw, .84rem);
   font-weight: 600;
   transition: color .2s ease;
 }
@@ -294,11 +294,13 @@
 
 @media (max-width: 991.98px) {
   .custom-navigation .nav-container {
-    gap: clamp(14px, 2.2vw, 24px);
+    justify-content: flex-start;
+    gap: clamp(10px, 1.6vw, 18px);
+    padding-inline: 6px;
   }
 
   .custom-dropdown .dropdown-trigger .nav-text {
-    font-size: .8rem;
+    font-size: .78rem;
   }
 }
 
