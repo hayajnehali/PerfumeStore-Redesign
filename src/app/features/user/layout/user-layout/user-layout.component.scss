@@ -175,8 +175,18 @@
   .header .containerMenu { padding-top: 3px; }
 
   .header-main-row {
+    grid-template-columns: minmax(0, 1.5fr) auto minmax(0, 1fr);
     min-height: 64px;
     gap: 8px;
+  }
+
+  .header-tools-zone {
+    gap: 7px;
+
+    .search-wrapper {
+      flex-basis: 145px;
+      width: 145px;
+    }
   }
 
   .header-logo-link img { height: 47px; max-width: 135px; }
