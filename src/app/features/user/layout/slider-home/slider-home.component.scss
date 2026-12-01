@@ -2,8 +2,11 @@
 
 .hero-slider {
   position: relative;
-  width: 100%;
+  box-sizing: border-box;
+  width: calc(100% - 64px);
+  max-width: 1440px;
   height: 100vh;
+  margin-inline: auto;
   overflow: hidden;
 }
 
@@ -156,6 +159,10 @@
 }
 
 @media (max-width: 992px) {
+  .hero-slider {
+    width: calc(100% - 48px);
+  }
+
   .slide-text-card {
     padding: 2rem 1.5rem;
   }
@@ -178,6 +185,7 @@
 
 @media (max-width: 576px) {
   .hero-slider {
+    width: calc(100% - 24px);
     height: auto;
     aspect-ratio: 16 / 9;
   }
