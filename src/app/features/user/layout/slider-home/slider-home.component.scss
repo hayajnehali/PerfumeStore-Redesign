@@ -80,12 +80,8 @@
   width: min(510px, 46vw);
   max-width: 100%;
   padding: clamp(30px, 4vw, 54px);
-  border: 1px solid rgba(255, 255, 255, .62);
-  background: rgba(250, 249, 246, .94);
   color: #242321;
-  box-shadow: 0 18px 55px rgba(24, 22, 18, .12);
   pointer-events: auto;
-  backdrop-filter: blur(8px);
 }
 
 .slide-text {
@@ -283,10 +279,7 @@
   .slide-text-card {
     width: 100%;
     padding: clamp(20px, 5.5vw, 26px);
-    border-color: rgba(255, 255, 255, .72);
-    background: rgba(250, 249, 246, .96);
-    box-shadow: 0 10px 30px rgba(20, 19, 17, .12);
-    backdrop-filter: blur(6px);
+
   }
 
   .accent-line {
