@@ -270,3 +270,35 @@ mat-sidenav.mat-drawer > .d-flex button:hover {
     width: min(430px, 92vw) !important;
   }
 }
+
+/* Shared Angular Material side drawer frame */
+mat-sidenav.mat-drawer {
+  width: min(430px, 92vw);
+  max-width: 100%;
+  color: #302a24;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 12px 36px rgba(35, 28, 20, .12);
+}
+
+mat-sidenav.mat-drawer > .d-flex {
+  min-height: 54px;
+  margin: 0 !important;
+  padding: 9px 12px 0;
+}
+
+mat-sidenav.mat-drawer > .d-flex button {
+  color: #51483f;
+  transition: color .18s ease, background-color .18s ease;
+}
+
+mat-sidenav.mat-drawer > .d-flex button:hover {
+  color: #302a24;
+  background: #f5f1eb;
+}
+
+@media (max-width: 480px) {
+  mat-sidenav.mat-drawer {
+    width: min(430px, 92vw) !important;
+  }
+}
