@@ -1,72 +1,10 @@
 @use "variable" as *;
-
-.auth-wrapper {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 10px;
-  font-family: $fm-nunito;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-
-  &:hover {
-    background-color: rgba(10, 25, 47, 0.05);
-
-    .auth-link {
-      color: $primary-color !important;
-    }
-
-    .menu_icon {
-      color: $primary-color;
-      transform: scale(1.08);
-    }
-  }
-
-  .icon-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    .menu_icon {
-      font-size: 22px;
-      width: 22px;
-      height: 22px;
-      color: $third-color;
-      transition: all 0.3s ease;
-    }
-  }
-
-  .link-container {
-    display: flex;
-    align-items: center;
-
-    .auth-link {
-      color: $heading-color-2;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: color 0.3s ease;
-      white-space: nowrap;
-      position: relative;
-
-      &::after {
-        content: '';
-        position: absolute;
-        bottom: -2px;
-        inset-inline-start: 0;
-        width: 0;
-        height: 2px;
-        background: $primary-color;
-        border-radius: 2px;
-        transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-      }
-    }
-  }
-
-  &:hover {
-    .auth-link::after {
-      width: 100%;
-    }
-  }
-}
+/* Keep the shared authentication control unchanged outside storefront containers. */
+:host-context(.header) .auth-wrapper, :host-context(.modern-mobile-sidebar) .auth-wrapper { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .55rem; border-radius: 4px; font-family: $fm-nunito; transition: background-color .18s ease; }
+:host-context(.header) .auth-wrapper:hover, :host-context(.modern-mobile-sidebar) .auth-wrapper:hover { background: #f7f7f7; }
+:host-context(.header) .auth-wrapper .icon-container, :host-context(.modern-mobile-sidebar) .auth-wrapper .icon-container { display: inline-flex; align-items: center; justify-content: center; }
+:host-context(.header) .auth-wrapper .menu_icon, :host-context(.modern-mobile-sidebar) .auth-wrapper .menu_icon { width: 22px; height: 22px; color: #555; font-size: 22px; transition: color .18s ease; }
+:host-context(.header) .auth-wrapper .link-container, :host-context(.modern-mobile-sidebar) .auth-wrapper .link-container { display: inline-flex; align-items: center; }
+:host-context(.header) .auth-wrapper .auth-link, :host-context(.modern-mobile-sidebar) .auth-wrapper .auth-link { position: relative; color: #202020; font-size: .9rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+:host-context(.header) .auth-wrapper:hover .menu_icon, :host-context(.modern-mobile-sidebar) .auth-wrapper:hover .menu_icon { color: #202020; }
+@media (prefers-reduced-motion: reduce) { :host-context(.header) .auth-wrapper, :host-context(.modern-mobile-sidebar) .auth-wrapper, :host-context(.header) .auth-wrapper .menu_icon, :host-context(.modern-mobile-sidebar) .auth-wrapper .menu_icon { transition: none; } }
