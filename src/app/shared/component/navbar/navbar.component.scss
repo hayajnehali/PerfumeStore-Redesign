@@ -508,3 +508,10 @@
   }
 }
 
+/* Capitalize only the first character of dynamic category labels. */
+.custom-dropdown .dropdown-trigger .nav-text::first-letter,
+.custom-dropdown .custom-menu-item .item-label::first-letter,
+.modern-mobile-sidebar .panel-title-text::first-letter,
+.modern-mobile-sidebar .sub-category-item .sub-text::first-letter {
+  text-transform: uppercase;
+}
