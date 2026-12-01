@@ -88,3 +88,24 @@ input, textarea, select, button {
   font-family: var(--ff-body);
   font-size: var(--fs-input);
 }
+
+
+// Capitalize the first character of English UI text without changing
+// the remaining characters (Sentence case, not Title Case).
+// Keep this scoped to text-bearing elements so icon glyphs and data values
+// such as acronyms, brands, and product names retain their original spelling.
+:root[dir="ltr"] :is(
+  h1, h2, h3, h4, h5, h6,
+  p, small, label, legend,
+  button, li, td, th,
+  .btn, .nav-link, .nav-text, .item-label,
+  .panel-title-text, .sub-text,
+  .dropdown-item, .form-label, .form-check-label,
+  .card-title, .card-text, .modal-title,
+  .breadcrumb-item, .alert,
+  .mat-mdc-button, .mat-mdc-raised-button,
+  .mat-mdc-outlined-button, .mat-mdc-unelevated-button,
+  .mat-mdc-menu-item
+)::first-letter {
+  text-transform: uppercase;
+}
