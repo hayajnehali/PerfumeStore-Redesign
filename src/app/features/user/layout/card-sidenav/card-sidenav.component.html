@@ -1,80 +1,59 @@
-<section class="cart-side-container" aria-label="Shopping cart">
-  <header class="cart-header">
-    <h2>{{ "cart.review-your-cart" | translate }}</h2>
-    <span class="cart-count badge rounded-pill" aria-label="Items in cart">{{
+
+<div class="cart-side-container">
+  <div class="cart-header">
+    <h5>{{ "cart.review-your-cart" | translate }}</h5>
+    <span class="cart-count badge rounded-pill">{{
       cart.cartItems.length
     }}</span>
-  </header>
+  </div>
 
   <div class="cart-items-wrapper">
     <div class="cart-item" *ngFor="let item of cart.cartItems">
-      <div class="product-summary">
-        <div class="item-img-container">
-          <app-image
-            [src]="item.product.productImages[0].guidName"
-            class="item-img"
-            [alt]="item.product.name.local"
-          ></app-image>
-        </div>
-
-        <div class="item-details">
-          <h3>{{ item.product.name.local }}</h3>
-          <p class="item-price mb-0">
-            {{ "general.JOD" | translate }} {{ item.productVariant?.price }}
-          </p>
-          <button
-            type="button"
-            class="remove-button"
-            (click)="removeItem(item.productVariantId!)"
-            aria-label="Remove item"
-          >
-            <i class="bi bi-trash3" aria-hidden="true"></i>
-            {{ "general.remove" | translate }}
-          </button>
-        </div>
+      <div class="item-img-container">
+        <app-image
+          [src]="item.product.productImages[0].guidName"
+          class="item-img"
+          alt="Product"
+        ></app-image>
       </div>
 
-      <div class="qty-column">
-        <div class="qty-box" aria-label="Quantity controls">
-          <button
-            type="button"
-            (click)="decreaseQuantity(item)"
-            aria-label="Decrease quantity"
-          >
-            <i class="fa-solid fa-minus" aria-hidden="true"></i>
-          </button>
-          <span aria-live="polite">{{ item.quantity }}</span>
-          <button
-            type="button"
-            (click)="increaseQuantity(item)"
-            aria-label="Increase quantity"
-          >
-            <i class="fa-solid fa-plus" aria-hidden="true"></i>
-          </button>
-        </div>
+      <div class="item-details">
+        <h6>{{ item.product.name.local }}</h6>
+        <p class="price-usd mb-0">
+          {{ "general.JOD" | translate }} {{ item.productVariant?.price }}
+        </p>
+        <a class="remove-link" (click)="removeItem(item.productVariantId!)">
+          <i class="bi bi-trash3"></i> {{ "general.remove" | translate }}
+        </a>
+      </div>
+
+      <div class="qty-box">
+        <button (click)="increaseQuantity(item)">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="decreaseQuantity(item)">
+          <i class="fa-solid fa-minus"></i>
+        </button>
       </div>
     </div>
   </div>
 
-  <footer class="cart-footer">
-    <div class="totals">
+  <div class="cart-footer">
+    <div class="totals d-flex justify-content-between align-items-end">
       <span class="total-label">{{ "general.total" | translate }}</span>
       <span class="total-amount"
         >{{ "general.JOD" | translate }} {{ total }}</span
       >
     </div>
 
-    <div class="cart-actions">
-      <button
-        type="button"
-        class="btn btn-primary btn-lg"
-        (click)="goToCart()"
-      >
-        {{ "cart.viewCart" | translate }} <span aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="clear-cart-button" (click)="clear()">
-        {{ "cart.delete-cart" | translate }}
+    <div class="d-grid mb-3">
+      <button class="btn btn-primary btn-lg" (click)="goToCart()">
+        {{ "cart.viewCart" | translate }}→
       </button>
     </div>
-  </footer>
-</section>
+    <button class="btn-secondary-link" (click)="clear()">
+      {{ "cart.delete-cart" | translate }}
+    </button>
+  </div>
+</div>
