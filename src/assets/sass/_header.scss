@@ -211,12 +211,13 @@
 .canvas__open {
   display: none;
 }
-/* الحاوية */
-.search-wrapper {
+
+/* Legacy search styles are isolated from the Angular app-search host. */
+.legacy-header-search-wrapper {
   position: relative;
   width: 50px;
   max-width: 100%;
-  margin: 0px 5px;
+  margin: 0 5px;
   display: flex;
   align-items: center;
 
@@ -225,18 +226,19 @@
     border: none;
     background: transparent;
     position: absolute;
-    right: 0%;
+    right: 0;
     top: 16%;
     height: 100%;
     margin: 0;
     width: 15%;
   }
+
   button {
     color: #b7b7b7;
     border: none;
     background: transparent;
     position: absolute;
-    right: 0%;
+    right: 0;
     top: 4%;
     height: 100%;
     margin: 0;
@@ -244,21 +246,21 @@
   }
 }
 
-/* عند الاتجاه العربي (RTL) */
-[dir="rtl"] .search-wrapper {
+[dir="rtl"] .legacy-header-search-wrapper {
   p {
-    left: 0%;
-    right: auto; /* مهم لتعطيل right القديمة */
+    left: 0;
+    right: auto;
     top: 16%;
   }
+
   button {
     left: 4%;
-    right: auto; /* مهم لتعطيل right القديمة */
+    right: auto;
     top: 4%;
   }
 }
 
-/* حقل البحث */
+/* Legacy standalone search field styles remain available to their existing consumers. */
 .search-input {
   width: 100%;
   padding: 10px 40px 10px 15px;
@@ -274,7 +276,6 @@
   box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
 }
 
-/* زر البحث */
 .search-btn {
   position: absolute;
   right: 5px;
