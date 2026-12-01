@@ -380,3 +380,104 @@ Update this table only when the corresponding work has actually occurred and is 
 - These merged changes remain part of the current baseline. Future phases must inspect and improve the actual current result rather than blindly reapply or duplicate previous changes.
 
 **Current project state:** The only approved visual direction remains Modern Minimal. The initial SCSS styling passes for Phases 1–3 are merged, but they must not be represented as proof that the complete design has been achieved. The next work is a component-by-component redesign review, starting with Phase 1, with HTML/SCSS file scope identified and approved before implementation. Phases 4–6 remain pending.
+
+---
+
+## 14. Authoritative clarification — full Modern Minimal redesign
+
+This section is the current authoritative clarification for the scope and status of the homepage redesign. If older wording elsewhere in this document describes the roadmap as SCSS-only, or labels the first three merged styling passes as completed phases, this section and the updated Section 13.4–13.5 supersede that wording.
+
+### 14.1 What the approved goal means
+
+The goal is to make the **existing storefront homepage feel like one coherent Modern Minimal design**, not merely to recolor existing elements or add CSS overrides.
+
+Review the whole visual experience and consistency of:
+- Store header and category navigation.
+- Hero slider and its image/text composition.
+- Product collection headings, cards, imagery, prices, and responsive grid.
+- Inquiries/contact section.
+- Reviews section.
+- Footer.
+
+The approved visual direction and palette remain exactly those in Sections 2–4. Do not blend in Luxury Editorial, Dark Luxury, gold accents, ornate decoration, or unrelated visual styles.
+
+This is a redesign of presentation and composition within the existing approved homepage. It is **not** permission to change the homepage's section order, activate commented-out sections, add new content, invent brand assets, or redesign unrelated routes.
+
+### 14.2 HTML and SCSS are both valid presentation tools
+
+The user has explicitly approved considering HTML template changes when required to achieve the intended presentation.
+
+Allowed after phase-specific approval:
+- HTML changes that improve semantic structure, visual grouping, accessible markup, and presentation of existing content and controls.
+- SCSS/CSS changes for layout, responsive behavior, typography, color, spacing, borders, image presentation, and visual states.
+- Global SCSS changes only when a verified global rule must be corrected and all affected usages are understood.
+
+Do not keep adding component-level overrides to compensate for an unsuitable template structure or conflicting global rules when a small, safe HTML or scoped-style correction is the better solution.
+
+Still prohibited:
+- Changing TypeScript, service calls, models, DTOs, API contracts, business logic, validation, routing, guards, authentication, data bindings, event meanings, or functional workflows.
+- Removing or disabling controls, changing destinations, changing product ordering, or replacing live content with mock content.
+- Adding dependencies, external fonts, new imagery, or new brand colors without separate approval.
+
+Any TypeScript requirement must be raised as a separate proposal with the exact file, reason, and proof that HTML/SCSS cannot meet the presentation need.
+
+### 14.3 Audit findings to re-check against source before implementation
+
+The following are review observations from the latest homepage audit. They are not automatic authorization to change files; verify them again against the current branch and exact source before including them in a phase plan.
+
+**Header and Navbar**
+- Re-check header composition and alignment across logo, search, language, account/cart controls, top bar, and category navigation.
+- Re-check any unintended template artifacts, navigation wrapping, semantic interactive elements, keyboard access, focus visibility, and dropdown behavior.
+- Preserve all existing categories, links, search/cart behavior, language switching, and mobile navigation.
+
+**Hero Slider**
+- Re-check whether decorative elements and per-character text markup remain in the template despite their visual effects being disabled.
+- Review the hero image/text balance and actual perfume-image crop at each breakpoint.
+- Preserve Swiper setup, slide data, autoplay, timing, controls, and existing interactions.
+
+**Product Collections and Cards**
+- Re-check the card template structure, click semantics, legacy/commented markup, and interactions.
+- Inspect both component styles and relevant global styles (including the category/product collection partials) for conflicting rules before adding overrides.
+- Use a flexible grid that responds to available width and item count; do not assume four desktop columns.
+- Inspect real product assets before selecting image fitting/cropping behavior. Preserve dynamic image, name, price, ordering, and navigation bindings.
+
+**Inquiries and Reviews**
+- Re-check the actual template hierarchy and existing content before proposing composition changes.
+- Improve visual hierarchy and responsive balance without inventing contact details, review content, ratings, or claims.
+- Preserve all current links, contact methods, translations, and data.
+
+**Footer**
+- The latest review considered the existing footer broadly compatible with the approved minimal direction. Do not redesign it merely to create activity.
+- Revisit it only if full-page visual verification identifies a specific inconsistency or responsive/accessibility defect.
+- The footer is shared with admin; inspect all usages and account for cross-area impact before proposing changes.
+
+### 14.4 Full redesign workflow and acceptance
+
+For each phase:
+1. Read all four mandatory documents completely.
+2. Inspect the current branch and actual source, including HTML, component SCSS, relevant global SCSS, assets, shared usages, and responsive rules.
+3. Identify the visual problem and distinguish confirmed defects from subjective opportunities.
+4. Propose the exact file list. Include HTML when necessary; include global styles only with evidence of the conflict and affected usages.
+5. Explain the intended design result, preserved functionality, side effects, risks, and verification method for every file.
+6. Wait for the user's explicit approval of that phase-specific plan.
+7. Implement only the approved presentation changes.
+8. Inspect the full diff and confirm that functional bindings and behavior were preserved.
+9. Run the Angular build and relevant checks where possible. Visually verify desktop, tablet, mobile, RTL, and LTR where the environment permits.
+10. Present evidence and limitations. A phase is not complete solely because its PR was opened or merged.
+11. Wait for explicit user acceptance before starting the next phase.
+12. Prepare a PR after implementation for user review; never merge without separate explicit approval.
+
+### 14.5 Definition of done for the homepage redesign
+
+The homepage redesign is complete only when:
+- All approved homepage areas form a coherent Modern Minimal visual system.
+- Desktop, tablet, and mobile layouts are visually balanced and have no unintended overflow or clipping.
+- Arabic RTL and English LTR are both checked.
+- Product images are clear and not unintentionally distorted or cropped.
+- Header, slider, cards, inquiries, reviews, footer, and all existing controls remain functional.
+- No live data, product order, route, API, or business behavior has changed.
+- The Angular build and applicable checks have been run and their results recorded, or any unavailable check is explicitly documented.
+- The complete approved diff has been reviewed.
+- The user has explicitly accepted the final result.
+
+**Current instruction to future agents:** Do not interpret the earlier SCSS-only PRs as proof that the Modern Minimal redesign is finished. Continue from the current `main` source, reassess the first three areas where needed, and follow the phase approval gate before making any implementation change.
