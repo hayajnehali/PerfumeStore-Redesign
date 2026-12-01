@@ -194,28 +194,14 @@
 
 .hero-swiper::part(button-prev),
 .hero-swiper::part(button-next) {
-  width: 46px;
-  height: 46px;
-  border: 1px solid rgba(255, 255, 255, .78);
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, .72);
   border-radius: 50%;
   color: #242321;
-  background: rgba(250, 249, 246, .96);
-  box-shadow: 0 6px 22px rgba(20, 19, 17, .16);
-  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
-}
-
-.hero-swiper::part(button-prev):hover,
-.hero-swiper::part(button-next):hover {
-  border-color: #242321;
-  color: #fff;
-  background: #242321;
-  transform: scale(1.06);
-}
-
-.hero-swiper::part(button-prev):focus-visible,
-.hero-swiper::part(button-next):focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 4px;
+  background: rgba(250, 249, 246, .94);
+  box-shadow: 0 4px 16px rgba(20, 19, 17, .1);
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
 }
 
 .hero-swiper::part(button-prev):hover,
@@ -276,11 +262,6 @@
     aspect-ratio: 4 / 5;
   }
 
-  .slide-bg {
-    height: 56%;
-    bottom: auto;
-  }
-
   :host ::ng-deep .slide-bg app-image img {
     object-position: center 38%;
   }
@@ -288,54 +269,52 @@
   .slide-bg::after {
     background: linear-gradient(
       180deg,
-      rgba(20, 19, 17, .02) 45%,
-      rgba(20, 19, 17, .12) 100%
+      rgba(20, 19, 17, .02) 28%,
+      rgba(20, 19, 17, .12) 58%,
+      rgba(20, 19, 17, .42) 100%
     );
   }
 
   .slide-content {
     align-items: flex-end;
-    padding: 0 14px 56px;
+    padding: 18px 14px 56px;
   }
 
   .slide-text-card {
     width: 100%;
-    padding: clamp(18px, 5vw, 24px);
+    padding: clamp(20px, 5.5vw, 26px);
     border-color: rgba(255, 255, 255, .72);
-    background: rgba(250, 249, 246, .98);
-    box-shadow: 0 8px 26px rgba(20, 19, 17, .1);
-    backdrop-filter: blur(4px);
+    background: rgba(250, 249, 246, .96);
+    box-shadow: 0 10px 30px rgba(20, 19, 17, .12);
+    backdrop-filter: blur(6px);
   }
 
   .accent-line {
     width: 34px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
   .slide-title {
-    margin-bottom: 8px;
-    font-size: clamp(1.55rem, 7vw, 2.15rem);
+    margin-bottom: 9px;
+    font-size: clamp(1.65rem, 7.2vw, 2.25rem);
     line-height: 1.18;
   }
 
   .slide-desc {
-    font-size: .86rem;
-    line-height: 1.55;
+    font-size: .88rem;
+    line-height: 1.6;
   }
 
   .slide-social {
     inset-inline-start: 14px;
-    bottom: 9px;
+    bottom: 14px;
     gap: 8px;
-    z-index: 3;
   }
 
   .social-link {
-    width: 29px;
-    height: 29px;
+    width: 30px;
+    height: 30px;
     border-color: rgba(255, 255, 255, .7);
-    color: #fff;
-    background: rgba(32, 30, 27, .38);
     font-size: .82rem;
   }
 
@@ -345,7 +324,7 @@
 
   .hero-swiper::part(button-prev),
   .hero-swiper::part(button-next) {
-    display: none !important;
+    display: none;
   }
 
   .hero-swiper::part(pagination) {
@@ -358,29 +337,21 @@
     aspect-ratio: 3 / 4;
   }
 
-  .slide-bg {
-    height: 53%;
-  }
-
   .slide-content {
     padding-inline: 10px;
-    padding-bottom: 54px;
+    padding-bottom: 52px;
   }
 
   .slide-text-card {
-    padding: 16px;
+    padding: 17px;
   }
 
   .slide-title {
-    font-size: 1.48rem;
+    font-size: 1.55rem;
   }
 
   .slide-desc {
-    font-size: .8rem;
-  }
-
-  .slide-social {
-    inset-inline-start: 10px;
+    font-size: .82rem;
   }
 }
 
