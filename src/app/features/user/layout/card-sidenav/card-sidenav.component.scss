@@ -69,12 +69,9 @@
 .cart-item {
   display: grid;
   grid-template-columns: 76px minmax(0, 1fr);
-  grid-template-areas:
-    "image details"
-    "image quantity";
+  grid-template-areas: "image details";
   align-items: center;
   column-gap: 14px;
-  row-gap: 10px;
   padding: 16px 0;
   border-bottom: 1px solid #eaeaea;
 }
@@ -99,7 +96,7 @@
 
 .item-details {
   grid-area: details;
-  align-self: end;
+  align-self: center;
   min-width: 0;
 
   h3 {
@@ -116,7 +113,7 @@
   }
 
   .item-price {
-    margin-bottom: 7px !important;
+    margin-bottom: 0 !important;
     color: #202020;
     font-size: var(--fs-meta, .875rem);
     font-weight: 700;
@@ -149,14 +146,21 @@
   }
 }
 
+.item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
 .qty-box {
-  grid-area: quantity;
   display: inline-flex;
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  justify-self: start;
-  gap: 10px;
+  flex: 0 0 auto;
+  gap: 8px;
   direction: ltr;
   color: #202020;
   font-size: var(--fs-meta, .875rem);
@@ -303,8 +307,13 @@
     font-size: var(--fs-meta, .875rem);
   }
 
-  .qty-box {
+  .item-actions {
     gap: 8px;
+    margin-top: 8px;
+  }
+
+  .qty-box {
+    gap: 6px;
 
     button {
       flex-basis: 32px;
