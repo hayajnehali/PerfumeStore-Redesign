@@ -166,7 +166,7 @@ For every specific task, inspect the exact templates, styles, shared usages, and
 - Run available build/tests/lint checks when authorized and possible.
 - Verify desktop/tablet/mobile and RTL/LTR as relevant.
 - Report exact files, checks and results, limitations, and outstanding visual QA.
-- Do not commit, push, create/merge PRs, or deploy unless the user explicitly authorizes that exact repository action.
+- Follow the user's standing instruction to prepare a PR after each approved implementation phase; this authorizes the necessary branch/commit/push/PR preparation. It does not authorize merge. Merge requires separate explicit user approval; deployment also requires explicit authorization.
 
 ## 11. Review checklist
 
@@ -345,26 +345,38 @@ If the user requests changes to the current phase after review, prepare a precis
 
 ### 13.4 Global implementation constraints for this roadmap
 
-- Initial implementation scope is limited to the eight candidate SCSS files listed in Phases 1–5.
-- Candidate files must be rechecked against current source before each phase; do not assume paths or selectors are unchanged.
-- No HTML, TypeScript, API, DTO, model, service, route, guard, authentication, data, business-logic, or dependency changes are included in this roadmap.
-- If CSS/SCSS alone cannot safely achieve an approved result, stop and explain the smallest additional scope required. Obtain separate explicit approval before changing the scope.
+- **The goal is a complete Modern Minimal visual redesign of the approved storefront homepage, not a sequence of SCSS-only overrides.** Evaluate each component's rendered structure, hierarchy, semantic markup, imagery, layout, responsive behavior, and styling as one coherent design.
+- Presentation-only **HTML and SCSS/CSS changes are both allowed in principle** when they are necessary to achieve the approved Modern Minimal design. This is an approved expansion of the earlier SCSS-only candidate scope; it does not authorize editing every template or changing any file without a phase-specific approval.
+- Before each phase, re-inspect the current source and identify the exact HTML templates and SCSS files required. The candidate file paths in Sections 13.2 and 13.5 are starting points, not a fixed or exhaustive allowlist. The exact file-level plan for that phase must name every file to be changed.
+- Prefer component-scoped HTML/SCSS. A global SCSS partial or shared component may affect other storefront routes or the admin experience; inspect all usages and request separate approval if the impact cannot be contained within the approved phase.
+- TypeScript is **not included** in the general HTML/SCSS approval. If presentation-only behavior cannot be achieved safely through HTML/SCSS, stop, explain why, name the exact TypeScript file and behavior, and obtain separate explicit approval.
+- No API, DTO, model, interface, service, repository, route, guard, authentication, data, business-logic, validation, dependency, or other behavior-bearing changes are permitted.
+- Preserve live data, bindings, event meanings, links, navigation behavior, product ordering, and all existing workflows. Semantic HTML improvements must retain the same actions and destinations.
 - Do not introduce mock data, hard-coded product content, replacement images, new fonts, new dependencies, or new brand colors.
 - Do not activate commented-out homepage sections, change section order, or change homepage composition.
+- The approved palette and Modern Minimal principles remain binding. Do not introduce Luxury Editorial, Dark Luxury, gold accents, decorative ornaments, or effects that conflict with Sections 2–4.
 - Keep the original `GhorabTech` repository untouched.
-- Do not commit, push, create a pull request, merge, or deploy unless the user explicitly authorizes that exact repository action.
+- The user has a standing instruction to prepare a PR after each approved implementation phase. Prepare the branch, commit, push, and PR after the approved phase implementation; present it for review. **This does not authorize merging.** Merge only after a separate explicit user instruction. Do not deploy without explicit authorization.
 
 ### 13.5 Phase status tracking
 
-Update this table only when the corresponding work has actually occurred and is supported by verifiable evidence. Do not mark a phase complete merely because it was planned or approved.
+Update this table only when the corresponding work has actually occurred and is supported by verifiable evidence. Distinguish a merged styling-only implementation from completion and acceptance of the full visual redesign.
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | Header and Navbar | Not started |
-| 2 | Hero Slider | Not started |
-| 3 | Product Collections and Cards | Not started |
+| 1 | Header and Navbar | Partially implemented — PR #6 merged (SCSS-only); comprehensive Modern Minimal redesign and visual acceptance remain pending |
+| 2 | Hero Slider | Partially implemented — PR #8 merged (SCSS-only); comprehensive Modern Minimal redesign and visual acceptance remain pending |
+| 3 | Product Collections and Cards | Partially implemented — PR #9 merged (SCSS-only); comprehensive Modern Minimal redesign and visual acceptance remain pending |
 | 4 | Inquiries and Reviews | Not started |
-| 5 | Footer | Not started |
+| 5 | Footer | Not started — existing styling was previously judged broadly compatible, but this phase still requires source review and formal acceptance |
 | 6 | Full-page verification | Not started |
 
-**Current state:** Roadmap approved and documented. No implementation phase is approved or started by this roadmap alone.
+**Verified implementation history (do not confuse this with full redesign completion):**
+- The earlier foundational Modern Minimal styling was merged through PR #4. It changed eight SCSS files and did not constitute completion of the full homepage redesign.
+- PR #6 merged Phase 1's initial SCSS-only header/navbar adjustments. The Angular Build Check passed in GitHub Actions; browser-based visual QA was not performed.
+- PR #8 merged Phase 2's initial SCSS-only hero adjustments. A successful build or browser visual QA was not established for that PR.
+- PR #9 merged Phase 3's initial SCSS-only product collection/card adjustments. A successful build or browser visual QA was not established for that PR.
+- PR #5 updated project design documentation and the implementation roadmap; it did not implement the remaining homepage redesign phases.
+- These merged changes remain part of the current baseline. Future phases must inspect and improve the actual current result rather than blindly reapply or duplicate previous changes.
+
+**Current project state:** The only approved visual direction remains Modern Minimal. The initial SCSS styling passes for Phases 1–3 are merged, but they must not be represented as proof that the complete design has been achieved. The next work is a component-by-component redesign review, starting with Phase 1, with HTML/SCSS file scope identified and approved before implementation. Phases 4–6 remain pending.
