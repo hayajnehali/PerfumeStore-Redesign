@@ -1,307 +1,52 @@
 @use "variable" as *;
 
 .btn-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.6rem 1.2rem;
-  background-color: #25d366; // لون واتساب الأخضر
-  color: white;
-  font-weight: 600;
-  //font-size: 1rem;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  text-decoration: none;
-  transition:
-    background-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.2s ease;
-  position: fixed;
-  bottom: 3%;
-  z-index: 11;
-  right: 3%;
-  i.fa-whatsapp {
-    font-size: 1.3rem;
-    transition: transform 0.3s ease;
-  }
-
-  &:hover {
-    background-color: #1ebe57;
-    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.6);
-    transform: translateY(-3px);
-
-    i.fa-whatsapp {
-      animation: whatsapp-bounce 0.6s infinite alternate;
-    }
-  }
-
-  &:focus {
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.5);
-  }
+  display: inline-flex; align-items: center; gap: .6rem; padding: .6rem 1.2rem;
+  position: fixed; right: 3%; bottom: 3%; z-index: 11;
+  color: #fff; background: #25d366; border: 0; border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.12); cursor: pointer; font-weight: 600;
+  text-decoration: none; transition: background-color .2s ease, transform .2s ease;
+  i.fa-whatsapp { font-size: 1.3rem; }
+  &:hover { background: #1ebe57; transform: translateY(-2px); }
+  &:focus-visible { outline: 2px solid #202020; outline-offset: 3px; }
 }
-
-@keyframes whatsapp-bounce {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-5px);
-  }
-}
-
 @media (max-width: 480px) {
-  .btn-whatsapp {
-    //   font-size: 0.9rem;
-    padding: 0.5rem 1rem;
-
-    i.fa-whatsapp {
-      font-size: 1.1rem;
-    }
-  }
-
-  .mat-drawer {
-    width: 90% !important;
-  }
+  .btn-whatsapp { padding: .5rem 1rem; i.fa-whatsapp { font-size: 1.1rem; } }
+  .mat-drawer { width: 90% !important; }
 }
-
-.header-cart-zone {
-  // لضمان محاذاة حاوية السلة بالكامل إلى نهاية الهيدر حسب اتجاه اللغة الحالي
-  display: flex;
-  justify-content: flex-end;
-  font-family: $fm-nunito;
-
-  .cart-icon-btn {
-    cursor: pointer;
-    transition: transform 0.2s ease;
-
-    &:hover {
-      transform: scale(1.05);
-    }
-  }
-
-  // تحديد موضع البادج الذكي الذي لا يتأثر بانعكاس الاتجاهات (RTL/LTR)
-  .custom-cart-badge {
-    position: absolute;
-    top: -8px;
-    // يثبت في الزاوية العلوية الخارجية دائماً بناءً على اتجاه النص الحالي
-    inset-inline-start: 14px;
-    font-size: 0.7rem;
-    padding: 0.35em 0.55em;
-    font-weight: 700;
-  }
-
-  .total-price-text {
-    color: $heading-color-2;
-    font-size: 0.95rem;
-    // منع النص من الالتفاف إلى سطر جديد
-    white-space: nowrap;
-  }
-}
-
-/* Modern Minimal storefront shell */
-.header {
-  background: #fff;
-  border-bottom: 1px solid #eaeaea;
-}
-
-.header .containerMenu {
-  padding-top: 6px;
-}
-
-.header .containerMenu > .row {
-  min-height: 76px;
-  row-gap: 0;
-}
-
-.header .containerMenu > .row > [class*="col-"] {
-  min-width: 0;
-}
-
-.header .containerMenu hr {
-  border-color: #eaeaea;
-  opacity: 1;
-}
-
-.header .containerMenu [routerLink="/user"] {
-  cursor: pointer;
-}
-
-.header .containerMenu img[alt="Logo"] {
-  max-height: 56px !important;
-  width: auto;
-  object-fit: contain;
-}
-
-.header-cart-zone {
-  align-items: center;
-}
-
-.header-cart-zone > p {
-  gap: clamp(8px, 1vw, 16px) !important;
-  white-space: nowrap;
-}
-
-.header-cart-zone .custom-cart-badge {
-  background: #202020 !important;
-  color: #fff;
-  box-shadow: none !important;
-}
-
-.header-cart-zone .total-price-text {
-  color: #202020;
-  font-weight: 600;
-}
-
-.menu-icon {
-  cursor: pointer;
-}
-
-.btn-whatsapp {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-  border-radius: 4px;
-}
-
-@media (max-width: 991px) and (min-width: 768px) {
-  .header .containerMenu {
-    padding-top: 4px;
-  }
-
-  .header .containerMenu > .row {
-    min-height: 70px;
-  }
-
-  .header .containerMenu img[alt="Logo"] {
-    max-height: 52px !important;
-  }
-
-  .header-cart-zone > p {
-    gap: 8px !important;
-  }
-}
-
-@media (max-width: 767px) {
-  .header .containerMenu {
-    padding-top: 4px;
-  }
-
-  .header .containerMenu > .row {
-    min-height: 64px;
-  }
-
-  .header .containerMenu img[alt="Logo"] {
-    max-height: 48px !important;
-  }
-
-  .header-cart-zone {
-    justify-content: center;
-  }
-
-  .header-cart-zone > p {
-    gap: 8px !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn-whatsapp,
-  .btn-whatsapp i.fa-whatsapp {
-    transition: none;
-    animation: none !important;
-  }
-}
-
-
-/* Phase 1: balanced storefront header layout */
-.header .containerMenu {
-  padding-top: 8px;
-}
-
-.header .containerMenu > .row {
-  min-height: 78px;
-  align-items: center;
-}
-
-.header .containerMenu > .row > [class*="col-"] {
-  min-width: 0;
-}
-
-.header .containerMenu .search-wrapper {
-  flex: 1 1 170px;
-  min-width: 0;
-}
-
-.header .containerMenu .lang {
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
-.header .containerMenu img[alt="Logo"] {
-  width: auto;
-  height: 56px !important;
-  max-height: 56px !important;
-  object-fit: contain;
-}
-
-.header-cart-zone {
-  justify-content: flex-end;
-  min-width: 0;
-}
-
-.header-cart-zone > p {
-  gap: clamp(8px, 1vw, 16px) !important;
-}
-
+.header { background: #fff; border-bottom: 1px solid #eaeaea; color: #202020; }
+.header .containerMenu { padding-top: 8px; }
+.header-main-row { min-height: 78px; row-gap: 8px; }
+.header-tools-zone, .header-logo-zone, .header-cart-zone { display: flex; align-items: center; min-width: 0; }
+.header-tools-zone { justify-content: flex-start; gap: clamp(10px, 1.4vw, 20px); }
+.header-tools-zone .search-wrapper { flex: 1 1 180px; min-width: 0; }
+.header-tools-zone .lang { flex: 0 0 auto; }
+.header-logo-zone { justify-content: center; }
+.header-logo-link { display: inline-flex; align-items: center; justify-content: center; }
+.header-logo-link img { display: block; width: auto; height: 56px; max-width: 100%; object-fit: contain; }
+.header-cart-zone { justify-content: flex-end; }
+.header-cart-content { display: flex; align-items: center; justify-content: flex-end; gap: clamp(8px, 1vw, 16px); min-width: 0; white-space: nowrap; }
+.cart-icon-btn, .menu-icon-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 7px; color: #202020; background: transparent; border: 0; cursor: pointer; }
+.cart-icon-btn { position: relative; font-size: 1.15rem; }
+.cart-icon-btn:hover, .menu-icon-button:hover { color: #777; }
+.cart-icon-btn:focus-visible, .menu-icon-button:focus-visible, .header-logo-link:focus-visible { outline: 2px solid #202020; outline-offset: 3px; }
+.custom-cart-badge { position: absolute; top: -3px; inset-inline-start: 20px; min-width: 18px; padding: 3px 5px; color: #fff; background: #202020; border-radius: 20px; font-size: .65rem; font-weight: 700; line-height: 1; text-align: center; }
+.total-price-text { color: #202020; font-size: .9rem; font-weight: 600; }
+.header-divider { margin: 0; border: 0; border-top: 1px solid #eaeaea; opacity: 1; }
 @media (max-width: 991.98px) {
-  .header .containerMenu > .row {
-    min-height: 72px;
-  }
-
-  .header .containerMenu img[alt="Logo"] {
-    height: 52px !important;
-    max-height: 52px !important;
-  }
-
-  .header .containerMenu .search-wrapper {
-    flex-basis: 135px;
-  }
+  .header-main-row { min-height: 72px; }
+  .header-logo-link img { height: 52px; }
+  .header-tools-zone { gap: 10px; }
+  .header-tools-zone .search-wrapper { flex-basis: 135px; }
+  .header-cart-content { gap: 7px; }
 }
-
 @media (max-width: 767.98px) {
-  .header .containerMenu {
-    padding-top: 4px;
-  }
-
-  .header .containerMenu > .row {
-    min-height: 64px;
-  }
-
-  .header .containerMenu img[alt="Logo"] {
-    height: 46px !important;
-    max-height: 46px !important;
-  }
-
-  .header-cart-zone {
-    justify-content: flex-end;
-    padding-inline: 0;
-  }
-
-  .menu-icon {
-    font-size: 24px;
-  }
+  .header .containerMenu { padding-top: 4px; }
+  .header-main-row { min-height: 62px; }
+  .header-logo-link img { height: 46px; }
+  .header-tools-zone { justify-content: flex-start; padding-inline: 4px; }
+  .header-cart-zone { justify-content: flex-end; padding-inline: 4px; }
+  .cart-icon-btn, .menu-icon-button { padding: 5px; }
 }
-
-@media (max-width: 575.98px) {
-  .header .containerMenu > .row {
-    min-height: 60px;
-  }
-
-  .header .containerMenu img[alt="Logo"] {
-    height: 42px !important;
-    max-height: 42px !important;
-  }
-
-  .header-cart-zone .cart-icon-btn {
-    padding: 4px;
-  }
-}
+@media (max-width: 575.98px) { .header-main-row { min-height: 58px; } .header-logo-link img { height: 42px; } }
+@media (prefers-reduced-motion: reduce) { .btn-whatsapp { transition: none; } }
