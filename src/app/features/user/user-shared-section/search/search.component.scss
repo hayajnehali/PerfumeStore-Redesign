@@ -1,12 +1,81 @@
 @use "variable" as *;
-/* The search component is shared; apply this treatment only in the storefront. */
-:host-context(.header) .search-motion-container, :host-context(.modern-mobile-sidebar) .search-motion-container { width: 100%; max-width: 100%; min-width: 0; font-family: $fm-nunito; }
-:host-context(.header) .modern-search-box, :host-context(.modern-mobile-sidebar) .modern-search-box { display: flex; align-items: center; min-width: 0; padding: 2px; overflow: hidden; background: #fff; border: 1px solid #eaeaea; border-radius: 4px; transition: border-color .18s ease, box-shadow .18s ease; }
-:host-context(.header) .modern-search-box:focus-within, :host-context(.modern-mobile-sidebar) .modern-search-box:focus-within { border-color: #777; box-shadow: 0 0 0 2px rgba(32,32,32,.06); }
-:host-context(.header) .search-input-field, :host-context(.modern-mobile-sidebar) .search-input-field { min-width: 0; padding: .5rem .75rem; color: #202020; background: transparent; border: 0 !important; box-shadow: none !important; font-size: .88rem; }
-:host-context(.header) .search-input-field::placeholder, :host-context(.modern-mobile-sidebar) .search-input-field::placeholder { color: #777; font-size: .84rem; }
-:host-context(.header) .search-submit-btn, :host-context(.modern-mobile-sidebar) .search-submit-btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 0 .8rem; color: #202020; background: transparent; border: 0 !important; box-shadow: none !important; cursor: pointer; }
-:host-context(.header) .search-submit-btn:hover:not([disabled]), :host-context(.modern-mobile-sidebar) .search-submit-btn:hover:not([disabled]) { color: #777; }
-:host-context(.header) .search-submit-btn:focus-visible, :host-context(.modern-mobile-sidebar) .search-submit-btn:focus-visible { outline: 2px solid #202020; outline-offset: -2px; }
-:host-context(.header) .search-submit-btn:disabled, :host-context(.modern-mobile-sidebar) .search-submit-btn:disabled { opacity: .4; cursor: not-allowed; }
-@media (prefers-reduced-motion: reduce) { :host-context(.header) .modern-search-box, :host-context(.modern-mobile-sidebar) .modern-search-box { transition: none; } }
+
+/* Storefront-only search styling; shared search instances outside these hosts remain untouched. */
+:host-context(.header) .search-motion-container,
+:host-context(.modern-mobile-sidebar) .search-motion-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font-family: $fm-nunito;
+}
+
+:host-context(.header) .modern-search-box,
+:host-context(.modern-mobile-sidebar) .modern-search-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 2px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 4px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+  &:focus-within {
+    border-color: #777;
+    box-shadow: 0 0 0 2px rgba(32, 32, 32, 0.06);
+  }
+}
+
+:host-context(.header) .search-input-field,
+:host-context(.modern-mobile-sidebar) .search-input-field {
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  color: #202020;
+  background: transparent;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 0.88rem;
+
+  &::placeholder {
+    color: #777;
+    font-size: 0.84rem;
+  }
+
+  &:focus { outline: 0; }
+}
+
+:host-context(.header) .search-submit-btn,
+:host-context(.modern-mobile-sidebar) .search-submit-btn {
+  display: inline-flex;
+  flex: 0 0 38px;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  padding: 0;
+  color: #202020;
+  background: transparent;
+  border: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+
+  &:hover:not([disabled]) { color: #777; }
+
+  &:focus-visible {
+    outline: 2px solid #202020;
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host-context(.header) .modern-search-box,
+  :host-context(.modern-mobile-sidebar) .modern-search-box { transition: none; }
+}
