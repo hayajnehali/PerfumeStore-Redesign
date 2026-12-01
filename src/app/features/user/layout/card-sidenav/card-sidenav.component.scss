@@ -171,7 +171,10 @@
 }
 
 .item-details {
-  flex: 1 1 auto;
+  /* Size details to their content instead of stretching across the product column. */
+  flex: 0 1 auto;
+  width: fit-content;
+  max-width: 100%;
   align-self: center;
   min-width: 0;
   text-align: start;
@@ -187,9 +190,11 @@
     overflow-wrap: anywhere;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+    text-align: inherit;
   }
 
   .item-price {
+    text-align: inherit;
     margin: 0 0 10px !important;
     color: #202020;
     font-size: var(--fs-meta, .875rem);
