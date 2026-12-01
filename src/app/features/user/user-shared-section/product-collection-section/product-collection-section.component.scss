@@ -6,13 +6,13 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 1px solid #eaeaea !important;
-  border-radius: 12px;
-  background: #ffffff;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 0.2s ease;
 
   &:hover {
-    border-color: #d8d8d8 !important;
     transform: translateY(-3px);
   }
 
@@ -20,7 +20,7 @@
     width: 100%;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    background: #f7f7f7;
+    background: #f3efe8;
 
     .main-img {
       display: block;
@@ -44,6 +44,7 @@
   flex-direction: column;
   align-items: center;
   padding: 0.9rem 0.65rem 1rem;
+  background: transparent;
 
   > p {
     display: -webkit-box;
@@ -57,7 +58,7 @@
     font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.4;
-    color: #202020;
+    color: #302a24;
     margin: 0 0 0.65rem;
   }
 
@@ -70,7 +71,7 @@
     background: transparent;
     padding: 0;
     border-radius: 0;
-    color: #202020;
+    color: #806344;
     font-size: 1.05rem;
     font-weight: 800;
     letter-spacing: 0.2px;
