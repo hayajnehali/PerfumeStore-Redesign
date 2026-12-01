@@ -48,8 +48,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  column-gap: clamp(14px, 2.2vw, 30px);
-  min-height: 76px;
+  column-gap: clamp(10px, 1.6vw, 22px);
+  min-height: 72px;
   margin: 0;
 }
 
@@ -70,7 +70,7 @@
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
-  max-width: 360px;
+  max-width: 320px;
 }
 
 .header-logo-zone {
@@ -85,7 +85,7 @@
   img {
     display: block;
     width: auto;
-    height: 56px;
+    height: 52px;
     max-width: 100%;
     object-fit: contain;
   }
@@ -104,7 +104,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: clamp(7px, .9vw, 14px);
+  gap: clamp(6px, .75vw, 12px);
   min-width: 0;
   white-space: nowrap;
 }
@@ -159,16 +159,24 @@
 
 @media (max-width: 991.98px) {
   .header-main-row {
-    min-height: 70px;
-    column-gap: 12px;
+    min-height: 66px;
+    column-gap: 10px;
+  }
+
+  .header-search-component {
+    max-width: 280px;
   }
 
   .header-logo-link img {
-    height: 50px;
+    height: 48px;
   }
 
   .header-actions-content {
     gap: 5px;
+  }
+
+  .total-price-text {
+    font-size: .82rem;
   }
 }
 
@@ -178,8 +186,8 @@
   }
 
   .header-main-row {
-    grid-template-columns: 40px minmax(0, 1fr) 40px;
-    min-height: 62px;
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    min-height: 60px;
     column-gap: 8px;
   }
 
@@ -188,7 +196,7 @@
   }
 
   .header-logo-link img {
-    height: 46px;
+    height: 44px;
   }
 
   .header-actions-zone {
@@ -203,11 +211,11 @@
 
 @media (max-width: 575.98px) {
   .header-main-row {
-    min-height: 58px;
+    min-height: 56px;
   }
 
   .header-logo-link img {
-    height: 42px;
+    height: 40px;
   }
 }
 
