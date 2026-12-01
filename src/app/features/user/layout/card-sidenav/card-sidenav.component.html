@@ -33,21 +33,21 @@
           </button>
 
           <div class="qty-box" aria-label="Quantity controls">
-        <button
-          type="button"
-          (click)="decreaseQuantity(item)"
-          aria-label="Decrease quantity"
-        >
-          <i class="fa-solid fa-minus" aria-hidden="true"></i>
-        </button>
-        <span aria-live="polite">{{ item.quantity }}</span>
-        <button
-          type="button"
-          (click)="increaseQuantity(item)"
-          aria-label="Increase quantity"
-        >
-          <i class="fa-solid fa-plus" aria-hidden="true"></i>
-        </button>
+            <button
+              type="button"
+              (click)="decreaseQuantity(item)"
+              aria-label="Decrease quantity"
+            >
+              <i class="fa-solid fa-minus" aria-hidden="true"></i>
+            </button>
+            <span aria-live="polite">{{ item.quantity }}</span>
+            <button
+              type="button"
+              (click)="increaseQuantity(item)"
+              aria-label="Increase quantity"
+            >
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </div>
