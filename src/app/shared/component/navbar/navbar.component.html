@@ -11,8 +11,7 @@
           routerLink="/user"
           routerLinkActive="active-link"
           [routerLinkActiveOptions]="{ exact: true }"
-          (click)="spinnerService.toggleSideBar()"
-        >
+          (click)="spinnerService.toggleSideBar()">
           <span class="link-core">
             <mat-icon class="link-icon">home</mat-icon>
             <span class="link-text">{{ "general.home" | translate }}</span>
@@ -36,8 +35,7 @@
                     class="sub-category-item"
                     (click)="spinnerService.toggleSideBar()"
                     [routerLink]="['/user', 'category', categorie.categoryId, 'product-category', categorie.id, 'product']"
-                    routerLinkActive="active-sub-link"
-                  >
+                    routerLinkActive="active-sub-link">
                     <span class="sub-indicator"></span>
                     <span class="sub-text">{{ categorie.name.local }}</span>
                   </a>
@@ -56,11 +54,11 @@
           <div class="action-item-row" (click)="spinnerService.toggleSideBar()">
             <app-login-logout-button></app-login-logout-button>
           </div>
+
           <button
             type="button"
             class="sidebar-cart-button mt-3"
-            (click)="spinnerService.toggleSideCart(); spinnerService.toggleSideBar()"
-          >
+            (click)="spinnerService.toggleSideCart(); spinnerService.toggleSideBar()">
             <span class="cart-left-side">
               <span class="cart-icon-wrapper">
                 <mat-icon>shopping_cart</mat-icon>
@@ -68,9 +66,7 @@
               </span>
               <span class="cart-btn-label">{{ "cart.cart" | translate }}</span>
             </span>
-            <span class="cart-total-badge">
-              {{ "general.JOD" | translate }} {{ cartTotal }}
-            </span>
+            <span class="cart-total-badge">{{ "general.JOD" | translate }} {{ cartTotal }}</span>
           </button>
         </div>
       </div>
@@ -78,14 +74,10 @@
   </div>
 } @else {
   <nav class="custom-navigation" aria-label="Product categories">
-    <div class="nav-container">
+    <ul class="nav-container">
       @for (category of categoryResult; track category.id) {
-        <div class="custom-dropdown">
-          <button
-            type="button"
-            class="dropdown-trigger"
-            aria-haspopup="true"
-          >
+        <li class="custom-dropdown">
+          <button type="button" class="dropdown-trigger" aria-haspopup="true">
             <span class="nav-text">{{ category.name.local }}</span>
             <span class="custom-arrow" aria-hidden="true"></span>
           </button>
@@ -95,16 +87,15 @@
               @for (categorie of category.productCategories; track categorie.id) {
                 <a
                   [routerLink]="['/user', 'category', categorie.categoryId, 'product-category', categorie.id, 'product']"
-                  class="custom-menu-item"
-                >
+                  class="custom-menu-item">
                   <span class="item-indicator" aria-hidden="true"></span>
                   <span class="item-label">{{ categorie.name.local }}</span>
                 </a>
               }
             </div>
           </div>
-        </div>
+        </li>
       }
-    </div>
+    </ul>
   </nav>
 }

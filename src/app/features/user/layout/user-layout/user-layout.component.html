@@ -1,7 +1,7 @@
 <mat-sidenav-container autosize>
   <mat-sidenav mode="over" position="start" [opened]="spinnerService.isSideBarOpen()">
     <div class="d-flex justify-content-end m-3">
-      <button mat-icon-button (click)="spinnerService.toggleSideBar()" aria-label="Close navigation">
+      <button mat-icon-button type="button" (click)="spinnerService.toggleSideBar()" aria-label="Close navigation">
         <mat-icon>arrow_back</mat-icon>
       </button>
     </div>
@@ -9,13 +9,13 @@
       [categoryResult]="categoryResult"
       [productCategories]="productCategories"
       [cartCount]="cartCount"
-      [cartTotal]="cartTotal"
-    ></app-navbar>
+      [cartTotal]="cartTotal">
+    </app-navbar>
   </mat-sidenav>
 
   <mat-sidenav mode="over" position="end" [opened]="spinnerService.isOpen()">
     <div class="d-flex justify-content-end m-3">
-      <button mat-icon-button (click)="spinnerService.toggleSideCart()" aria-label="Close cart">
+      <button mat-icon-button type="button" (click)="spinnerService.toggleSideCart()" aria-label="Close cart">
         <mat-icon>arrow_back</mat-icon>
       </button>
     </div>
@@ -30,19 +30,17 @@
 
       <div class="container containerMenu">
         <div class="header-main-row">
-          <div class="header-tools-zone">
+          <div class="header-search-zone">
             @if (responsiveService.isMobile()) {
               <button
                 type="button"
                 class="menu-icon-button"
                 (click)="spinnerService.toggleSideBar()"
-                aria-label="Open navigation"
-              >
+                aria-label="Open navigation">
                 <mat-icon class="menu-icon">menu</mat-icon>
               </button>
             } @else {
-              <app-search class="search-wrapper"></app-search>
-              <app-language-button class="header-language"></app-language-button>
+              <app-search class="header-search-component"></app-search>
             }
           </div>
 
@@ -52,9 +50,10 @@
             </a>
           </div>
 
-          <div class="header-cart-zone">
-            <div class="header-cart-content">
+          <div class="header-actions-zone">
+            <div class="header-actions-content">
               @if (!responsiveService.isMobile()) {
+                <app-language-button class="header-language-control"></app-language-button>
                 <app-login-logout-button></app-login-logout-button>
               }
 
@@ -62,8 +61,7 @@
                 type="button"
                 class="cart-icon-btn"
                 (click)="spinnerService.toggleSideCart()"
-                aria-label="Shopping cart"
-              >
+                aria-label="Shopping cart">
                 <i class="fa fa-shopping-cart" aria-hidden="true"></i>
                 <span class="custom-cart-badge">{{ cartCount }}</span>
               </button>
@@ -82,18 +80,21 @@
             [categoryResult]="categoryResult"
             [productCategories]="productCategories"
             [cartCount]="cartCount"
-            [cartTotal]="cartTotal"
-          ></app-navbar>
+            [cartTotal]="cartTotal">
+          </app-navbar>
         }
       </div>
     </header>
 
-    <div class="mx-2 p-0 bo"><router-outlet></router-outlet></div>
+    <div class="mx-2 p-0 bo">
+      <router-outlet></router-outlet>
+    </div>
+
     <app-footer></app-footer>
   </mat-sidenav-content>
 </mat-sidenav-container>
 
 <span class="btn-whatsapp" (click)="openWhatsApp()" target="_blank">
-  <i class="fab fa-whatsapp"></i>
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
   {{ "general.whatsAppNumber" | translate }}
 </span>

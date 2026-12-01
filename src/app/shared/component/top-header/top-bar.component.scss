@@ -1,5 +1,9 @@
+:host {
+  display: block;
+}
+
 .header__top {
-  padding-block: 7px;
+  padding: 7px 0;
   color: #202020;
   background: #f7f7f7;
   border-bottom: 1px solid #eaeaea;
@@ -9,8 +13,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 32px;
+  column-gap: 20px;
+  row-gap: 7px;
 }
 
 .delivery-message {
@@ -21,7 +25,7 @@
   min-width: 0;
   margin: 0;
   color: #555;
-  font-size: 0.78rem;
+  font-size: .78rem;
   font-weight: 500;
   line-height: 1.4;
 
@@ -40,17 +44,30 @@
 
 .social-link {
   display: inline-flex;
-  flex: 0 0 28px;
+  flex: 0 0 34px;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  color: #555;
-  font-size: 0.9rem;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #777777;
+  font-size: 1rem;
+  line-height: 1;
   text-decoration: none;
-  transition: color 0.18s ease;
+  transition: color .18s ease;
 
-  &:hover { color: #202020; }
+  i {
+    display: block;
+    line-height: 1;
+  }
+
+  &:hover {
+    color: #202020;
+  }
 
   &:focus-visible {
     outline: 2px solid #202020;
@@ -59,41 +76,48 @@
 }
 
 @media (max-width: 575.98px) {
-  .header__top { padding-block: 6px; }
+  .header__top {
+    padding: 6px 0;
+  }
 
   .top-bar-content {
     justify-content: space-between;
-    gap: 8px;
-    min-height: 30px;
+    column-gap: 10px;
+    row-gap: 5px;
   }
 
   .delivery-message {
-    gap: 6px;
-    font-size: 0.68rem;
+    flex: 1 1 auto;
+    gap: 7px;
+    font-size: .72rem;
 
     img {
-      width: 27px;
-      height: 20px;
+      width: 30px;
+      height: 21px;
     }
   }
 
-  .social-links { gap: 4px; }
-
-  .social-link {
-    flex-basis: 25px;
-    width: 25px;
-    height: 26px;
-    font-size: 0.82rem;
+  .social-links {
+    gap: 8px;
   }
 }
 
-@media (max-width: 360px) {
-  .top-bar-content { gap: 5px; }
-  .delivery-message { font-size: 0.62rem; }
-  .social-links { gap: 2px; }
-  .social-link { flex-basis: 22px; width: 22px; }
+@media (max-width: 380px) {
+  .top-bar-content {
+    flex-wrap: nowrap;
+  }
+
+  .delivery-message {
+    font-size: .68rem;
+  }
+
+  .social-links {
+    gap: 5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .social-link { transition: none; }
+  .social-link {
+    transition: none;
+  }
 }

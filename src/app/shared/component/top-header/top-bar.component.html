@@ -1,17 +1,11 @@
 <div class="header__top">
   <div class="container top-bar-content">
     <p class="delivery-message">
-      <img
-        src="./assets/img/icon/output-onlinepngtools.png.webp"
-        width="35"
-        height="23"
-        alt=""
-        aria-hidden="true"
-      />
+      <img src="./assets/img/icon/output-onlinepngtools.png.webp" width="35" height="23" alt="" aria-hidden="true" />
       <span>{{ "general.delivery-service" | translate }}</span>
     </p>
 
-    <nav class="social-links" aria-label="Social media">
+    <nav class="social-links" aria-label="Social media links">
       <a
         *ngFor="let item of links"
         [href]="item.url"
@@ -19,8 +13,7 @@
         [title]="item.platform"
         target="_blank"
         rel="noopener noreferrer"
-        class="social-link"
-      >
+        class="social-link">
         <i [class]="item.icon" aria-hidden="true"></i>
       </a>
     </nav>
