@@ -70,6 +70,7 @@
 .cart-item {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-areas: "quantity product";
   align-items: stretch;
   gap: 14px;
   direction: ltr;
@@ -78,6 +79,7 @@
 }
 
 .qty-column {
+  grid-area: quantity;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -132,6 +134,7 @@
 }
 
 .product-summary {
+  grid-area: product;
   display: flex;
   align-items: center;
   gap: 12px;
