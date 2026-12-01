@@ -143,6 +143,7 @@
   direction: rtl;
 }
 
+/* Align product text to the image edge, not to the cart row. */
 :host-context([dir="rtl"]) .item-details {
   direction: rtl;
   text-align: right;
@@ -151,6 +152,12 @@
 :host-context([dir="ltr"]) .item-details {
   direction: ltr;
   text-align: left;
+}
+
+/* Explicitly inherit the locale alignment on both visible text elements. */
+.item-details h3,
+.item-details .item-price {
+  text-align: inherit;
 }
 
 .item-img-container {
