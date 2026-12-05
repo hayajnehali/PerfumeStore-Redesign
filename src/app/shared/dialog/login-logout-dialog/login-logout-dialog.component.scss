@@ -1,364 +1,303 @@
 @use "variable" as *;
-@use "sass:color";
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
 
 .login-dialog-scroll {
-  max-height: calc(88vh - 2rem);
-  overflow-y: auto;
+  width: min(92vw, 960px);
+  max-height: min(88vh, 820px);
+  max-height: min(88dvh, 820px);
   overflow-x: hidden;
-  // padding: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  background: $white-color;
+  color: $normal-color;
+}
+
+.auth-dialog-row {
+  margin: 0;
+  min-width: 0;
 }
 
 .auth-panels-wrap {
+  min-width: 0;
+  min-height: 560px;
   overflow: hidden;
+  isolation: isolate;
   border: 1px solid $border;
-  border-radius: 12px;
-  animation: dialogEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  border-radius: 16px;
+  background: $white-color;
+  box-shadow: 0 16px 48px rgba(20, 28, 38, 0.08);
+  animation: dialogEntrance 0.28s ease both;
 
   .dialog-close-btn {
     position: absolute;
-    top: 10px;
-    inset-inline-end: 10px;
-    z-index: 10;
-    width: 32px;
-    height: 32px;
-    display: flex;
+    inset-block-start: 14px;
+    inset-inline-end: 14px;
+    z-index: 5;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    font-size: 20px;
-    line-height: 1;
-    color: $gray-600;
-    background: rgba($gray-300, 0.8);
-    border-radius: 50%;
+    width: 38px;
+    height: 38px;
     padding: 0;
-    border: none;
-    transition: color 0.3s ease, background-color 0.3s ease,
-      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    border: 1px solid $border;
+    border-radius: 50%;
+    color: $heading-color;
+    background: $white-color;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
     mat-icon {
-      font-size: 20px;
       width: 20px;
       height: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 20px;
+      line-height: 20px;
     }
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: $white-color;
-      background-color: $danger-color;
-      transform: rotate(90deg) scale(1.15);
-      box-shadow: 0 4px 12px rgba($danger-color, 0.4);
+      background: $primary-color;
+      border-color: $primary-color;
     }
 
-    &:active {
-      transform: rotate(90deg) scale(0.95);
+    &:focus-visible {
+      outline: 3px solid rgba($primary-color, 0.2);
+      outline-offset: 2px;
     }
   }
 
   .auth-overlay {
     position: absolute;
-    top: 0;
+    inset-block: 0;
     inset-inline-start: 50%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(
-      160deg,
-      $primary-color 0%,
-      color.adjust($primary-color, $lightness: 7%) 55%,
-      color.adjust($primary-color, $lightness: 12%) 100%
-    );
-    background-size: 170% 170%;
-    animation: gradientShift 9s ease-in-out infinite;
-    border-radius: 12px;
-    pointer-events: none;
     z-index: 2;
+    width: 50%;
+    min-height: 100%;
     overflow: hidden;
-    transition: inset-inline-start 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-
-    &::before,
-    &::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    &::before {
-      width: 260px;
-      height: 260px;
-      top: -90px;
-      inset-inline-end: -80px;
-      background: radial-gradient(
-        circle,
-        rgba($accent-gold, 0.22) 0%,
-        transparent 70%
-      );
-      animation: blobFloat1 9s ease-in-out infinite;
-    }
-
-    &::after {
-      width: 180px;
-      height: 180px;
-      bottom: -60px;
-      inset-inline-start: -60px;
-      background: radial-gradient(
-        circle,
-        rgba($white-color, 0.1) 0%,
-        transparent 70%
-      );
-      animation: blobFloat2 11s ease-in-out infinite;
-    }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    color: $white-color;
+    text-align: center;
+    background: $primary-color;
+    transition: inset-inline-start 0.35s ease;
 
     &.move-left {
       inset-inline-start: 0;
     }
 
+    &::before,
+    &::after {
+      content: none;
+    }
+
     .auth-overlay-content {
       position: relative;
       z-index: 1;
-      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.75rem;
-      padding: 1.5rem;
-      text-align: center;
+      gap: 1rem;
+      max-width: 340px;
+    }
+
+    .overlay-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border: 1px solid rgba($white-color, 0.3);
+      border-radius: 50%;
       color: $white-color;
+      background: rgba($white-color, 0.1);
 
-      .overlay-icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        background-color: rgba($white-color, 0.12);
-        color: $accent-gold;
-        box-shadow: 0 6px 18px rgba($primary-color, 0.25);
-        animation: overlayIconFloat 3.2s ease-in-out infinite;
-
-        mat-icon {
-          font-size: 28px;
-          width: 28px;
-          height: 28px;
-        }
+      mat-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 28px;
       }
+    }
 
-      h3 {
-        margin: 0;
-        color: $white-color;
-      }
+    .overlay-title,
+    .overlay-subtitle {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.3em;
+      margin: 0;
+      color: $white-color;
+    }
 
-      p {
-        margin: 0;
-        color: rgba($white-color, 0.8);
-      }
+    .overlay-title {
+      font-size: clamp(1.35rem, 2vw, 1.8rem);
+      line-height: 1.4;
+    }
 
-      .overlay-title,
-      .overlay-subtitle {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.35em;
+    .overlay-subtitle {
+      color: rgba($white-color, 0.82);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
 
-        .overlay-word {
-          display: inline-block;
-          white-space: nowrap;
-          opacity: 0;
-          animation: overlayWordPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1)
-            forwards;
-        }
-      }
+    .overlay-word {
+      display: inline-block;
+      opacity: 1;
+      white-space: normal;
+      animation: none;
     }
   }
 }
 
 .auth-panel {
-  flex: 0 0 50%;
-  max-width: 50%;
-  padding: 1.5rem;
   position: relative;
   z-index: 1;
-  background: radial-gradient(
-      1200px 500px at 100% 0%,
-      rgba($primary-color, 0.045),
-      transparent 60%
-    ),
-    $white-color;
+  display: flex;
+  flex: 0 0 50%;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  max-width: 50%;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  background: $white-color;
 
   + .auth-panel {
     border-inline-start: 1px solid $border;
   }
 
   &.auth-panel-active {
-    animation: authPanelIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-}
-
-@media (max-width: 991.98px) {
-  .auth-panels-wrap {
-    flex-direction: column;
-    flex-wrap: nowrap;
-
-    .auth-overlay {
-      display: none !important;
-    }
+    animation: authPanelIn 0.3s ease both;
   }
 
-  .auth-panel {
-    flex: 0 0 auto;
-    max-width: 100%;
+  .login-wrapper {
     width: 100%;
-
-    + .auth-panel {
-      border-inline-start: none;
-      border-top: 1px solid $border;
-    }
-
-    &:not(.auth-panel-active) {
-      display: none;
-    }
-
-    &.auth-panel-active {
-      animation: mobilePanelIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    &.panel-leaving {
-      animation: mobilePanelOut 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    min-width: 0;
   }
 }
 
-.fade-in-up {
-  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.verification-mode {
+  min-height: 0;
+
+  .auth-overlay {
+    display: none;
+  }
+
+  #verification-panel {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+  }
 }
 
 .modern-auth-form {
-  max-width: 520px; // حجم مريح ومثالي لشاشات التحقق المصغرة
+  width: 100%;
+  max-width: 480px;
   margin: 0 auto;
   font-family: var(--ff-body);
   text-align: start;
 
   .brand-welcome {
-    h2 {
+    margin-block-end: 1.75rem !important;
+
+    h2,
+    h4 {
+      margin-block: 0 0.5rem;
       color: $heading-color;
+      font-weight: 700;
+      line-height: 1.35;
     }
+
     p {
+      margin: 0;
       color: $para-color;
+      line-height: 1.7;
     }
 
-    // دائرة أيقونة ترويسة الفورم (لوغين/ريجيستر)
-    .auth-header-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: linear-gradient(
-        135deg,
-        $primary-color 0%,
-        color.adjust($primary-color, $lightness: 12%) 100%
-      );
-      color: $accent-gold;
-      box-shadow: 0 8px 20px rgba($primary-color, 0.3);
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset: -4px;
-        border-radius: 50%;
-        border: 2px dashed rgba($accent-gold, 0.55);
-        animation: spinSlow 14s linear infinite;
-      }
-
-      mat-icon {
-        font-size: 30px;
-        width: 30px;
-        height: 30px;
-      }
-    }
-
-    // دائرة أيقونة التحقق العلوية الفخمة
+    .auth-header-icon,
     .verification-icon-wrapper {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      background: linear-gradient(
-        135deg,
-        $primary-color 0%,
-        color.adjust($primary-color, $lightness: 12%) 100%
-      );
-      color: $accent-gold;
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      box-shadow: 0 8px 22px rgba($primary-color, 0.3);
-      animation: verificationPulse 2.6s ease-out infinite;
+      width: 56px;
+      height: 56px;
+      margin-block-end: 1rem !important;
+      border-radius: 14px;
+      color: $primary-color;
+      background: $background-2;
+      box-shadow: none;
+      animation: none;
 
       mat-icon {
-        font-size: 32px;
-        width: 32px;
-        height: 32px;
+        width: 26px;
+        height: 26px;
+        font-size: 26px;
+      }
+
+      &::after {
+        content: none;
       }
     }
   }
 
   .form-label {
-    color: $heading-color-2;
-    transition: color 0.3s ease;
+    margin-block-end: 0.5rem;
+    color: $heading-color;
+  }
+
+  .row {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: 0;
   }
 }
 
-// ===== Floating Labels الحديثة =====
 .modern-field {
   position: relative;
 
   .floating-label {
     position: absolute;
-    top: 50%;
-    inset-inline-start: 2.8rem;
-    transform: translateY(-50%);
-    z-index: 3;
-    margin: 0;
-    padding: 0;
-    font-family: var(--ff-body);
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: $secondary-color;
-    pointer-events: none;
-    white-space: nowrap;
-    max-width: calc(100% - 3.2rem);
+    inset-inline-start: 2.9rem;
+    inset-block-start: 50%;
+    z-index: 2;
+    max-width: calc(100% - 3.5rem);
     overflow: hidden;
+    margin: 0;
+    color: $secondary-color;
+    font-family: var(--ff-body);
+    font-size: 0.875rem;
+    font-weight: 500;
     text-overflow: ellipsis;
-    background-color: transparent;
-    border-radius: 6px;
-    transition: top 0.2s ease, inset-inline-start 0.2s ease,
-      font-size 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: inset-block-start 0.18s ease, font-size 0.18s ease, color 0.18s ease;
   }
 
   &:focus-within .floating-label,
   &:has(input:not(:placeholder-shown)) .floating-label,
   &:has(select:valid) .floating-label {
-    top: -0.55rem;
-    inset-inline-start: 0.85rem;
-    font-size: 0.7rem;
-    font-weight: 700;
+    inset-block-start: 0;
+    max-width: calc(100% - 1.5rem);
+    padding-inline: 0.3rem;
     color: $primary-color;
-    background-color: $white-color;
-    padding-inline: 0.35rem;
-    max-width: none;
+    background: $white-color;
+    font-size: 0.7rem;
+    transform: translateY(-50%);
   }
 
-  // حالة الخطأ
   &:has(.form-control.ng-invalid.ng-touched) .modern-input-group,
   &:has(.form-select.ng-invalid.ng-touched) .modern-input-group {
-    border-color: $danger-color !important;
-    box-shadow: 0 0 0 4px rgba($danger-color, 0.08) !important;
+    border-color: $danger-color;
+    box-shadow: 0 0 0 3px rgba($danger-color, 0.08);
 
     .floating-label {
       color: $danger-color;
@@ -366,414 +305,304 @@
   }
 }
 
-// حقول الإدخال الذكية
 .modern-input-group {
-  border: 1px solid $border;
-  border-radius: 12px;
+  display: flex;
+  min-width: 0;
+  min-height: 50px;
   overflow: hidden;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: $white-color;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   .input-group-text,
   .form-control,
   .form-select {
-    border: none !important;
-    padding: 0.7rem 0.85rem;
-    background-color: $white-color;
+    min-width: 0;
+    border: 0 !important;
+    padding: 0.7rem 0.8rem;
     color: $normal-color;
+    background: $white-color;
     font-family: var(--ff-body);
+    box-shadow: none !important;
 
     mat-icon {
-      font-size: 20px;
       width: 20px;
       height: 20px;
       color: $third-color;
-      transition: color 0.3s ease, transform 0.3s ease;
+      font-size: 20px;
     }
   }
 
-  // إضافة تباعد مميز بين أرقام الكود لسهولة القراءة (Letter Spacing)
-  .letter-spacing-code {
-    letter-spacing: 4px;
-    font-weight: 700;
-    font-size: 1.1rem;
-
-    &::placeholder {
-      letter-spacing: 4px;
-      color: $secondary-color;
-    }
-  }
-
-  // معالجة الحدود التلقائية حسب اتجاه اللغة لمنع التداخل والخطوط المزدوجة
-  .input-group-text:first-child {
-    border-inline-end: none !important;
+  .input-group-text {
+    flex: 0 0 auto;
   }
 
   .form-control,
   .form-select {
-    border-inline-start: none !important;
+    flex: 1 1 auto;
   }
 
-  .form-control:focus,
-  .form-select:focus {
-    box-shadow: none;
+  .letter-spacing-code {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-align: center;
   }
 
-  // منع تغيّر خلفية الحقل عند الـ autofill
+  &:focus-within {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+
+    .input-group-text mat-icon {
+      color: $primary-color;
+    }
+  }
+
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus,
-  textarea:-webkit-autofill,
   select:-webkit-autofill {
     -webkit-box-shadow: 0 0 0 1000px $white-color inset !important;
     -webkit-text-fill-color: $normal-color !important;
     caret-color: $normal-color;
-    transition: background-color 9999s ease-in-out 0s;
-  }
-
-  &:focus-within {
-    .input-group-text mat-icon {
-      color: $primary-color;
-      transform: scale(1.12);
-    }
   }
 }
 
-// إصلاح فجوة RTL: إلغاء الـ margin التلقائي اللي بيبقى موجه للـ LTR
 html[dir="rtl"] .modern-input-group {
   .input-group-text,
   .form-control,
   .form-select {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-
-  .input-group-text:first-child {
-    border-inline-end: none !important;
-    border-radius: 0 12px 12px 0 !important;
-  }
-
-  .form-control,
-  .form-select {
-    border-inline-start: none !important;
-  }
-
-  .form-control:last-child,
-  .form-select:last-child {
-    border-radius: 12px 0 0 12px !important;
-  }
-
-  .form-control:not(:last-child) {
-    border-radius: 0 !important;
+    margin-inline: 0 !important;
   }
 }
 
-// زر التحقق الاحترافي
 .modern-btn {
-  position: relative;
-  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1rem !important;
+  border: 1px solid $primary-color;
   border-radius: 10px;
-  padding: 0.75rem !important;
-  background-color: $primary-color !important;
   color: $white-color !important;
-  border: none;
+  background: $primary-color !important;
   font-family: var(--ff-body);
   font-weight: 600;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(10, 25, 47, 0.15);
+  box-shadow: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    inset-inline-start: -70%;
-    width: 45%;
-    height: 100%;
-    background: linear-gradient(
-      100deg,
-      transparent,
-      rgba($white-color, 0.35),
-      transparent
-    );
-    transform: skewX(-20deg);
-    transition: inset-inline-start 0.6s ease;
-    pointer-events: none;
+  &:hover:not(:disabled) {
+    border-color: $heading-color;
+    background: $heading-color !important;
   }
 
-  span,
-  mat-icon {
-    position: relative;
-    z-index: 1;
+  &:active:not(:disabled) {
+    transform: translateY(1px);
   }
 
-  &:hover:not([disabled]) {
-    transform: translateY(-1px);
-    background-color: color.adjust($primary-color, $lightness: 5%) !important;
-    box-shadow: 0 6px 20px rgba(10, 25, 47, 0.25);
-  }
-
-  &:hover:not([disabled])::before {
-    inset-inline-start: 125%;
-  }
-
-  &:active:not([disabled]) {
-    transform: translateY(1px) scale(0.99);
+  &:focus-visible {
+    outline: 3px solid rgba($primary-color, 0.2);
+    outline-offset: 2px;
   }
 
   &:disabled {
-    background-color: $background-2 !important;
+    border-color: $border;
     color: $secondary-color !important;
+    background: $background-2 !important;
     box-shadow: none;
   }
 
   mat-icon {
-    color: $white-color;
+    color: currentColor;
   }
-}
-
-// أيقونات التواصل الاجتماعي في تسجيل الدخول
-.social-login-divider-text {
-  font-size: 0.8rem;
-  color: $secondary-color;
-  font-family: var(--ff-body);
-  white-space: nowrap;
 }
 
 .social-login-divider {
-  & > span:first-child,
-  & > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  > span:first-child,
+  > span:last-child {
+    flex: 1 1 auto;
     height: 1px;
-    background-color: $border;
+    background: $border;
   }
+}
+
+.social-login-divider-text {
+  color: $secondary-color;
+  font-family: var(--ff-body);
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 .social-login-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+
   .social-login-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 42px;
+    height: 42px;
     border: 1px solid $border;
-    color: $third-color;
-    background-color: $white-color;
-    transition: all 0.25s ease;
+    border-radius: 50%;
+    color: $heading-color;
+    background: $white-color;
     text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 
     i {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       line-height: 1;
     }
 
-    &:hover {
-      background-color: $primary-color;
+    &:hover,
+    &:focus-visible {
       border-color: $primary-color;
       color: $white-color;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(10, 25, 47, 0.15);
+      background: $primary-color;
     }
   }
 }
 
-// خط متحرك للروابط (تسجيل/دخول)
 .link-hover {
   position: relative;
   cursor: pointer;
+  text-decoration: none;
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: -2px;
-    height: 2px;
-    background-color: currentColor;
-    width: 0;
-    transition: width 0.3s ease;
-  }
-
-  &:hover::after {
-    width: 100%;
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
   }
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.fade-in-up {
+  animation: authPanelIn 0.3s ease both;
 }
 
-@keyframes mobilePanelIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes mobilePanelOut {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-}
-
-@keyframes overlayWordPop {
-  0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.6) rotate(6deg);
-    filter: blur(4px);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-2px) scale(1.12) rotate(-2deg);
-    filter: blur(0);
-  }
-  80% {
-    transform: translateY(1px) scale(0.98) rotate(0deg);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1) rotate(0deg);
-    filter: blur(0);
-  }
-}
-
-// دخول الدايلوق نفسه
 @keyframes dialogEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-// ظهور البانل النشط على الديسكتوب
 @keyframes authPanelIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 991.98px) {
+  .login-dialog-scroll {
+    width: min(92vw, 720px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .auth-panels-wrap {
+    min-height: 0;
+
+    .auth-overlay {
+      display: none;
+    }
+  }
+
+  .auth-panel {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+
+    + .auth-panel {
+      border-inline-start: 0;
+    }
+
+    &:not(.auth-panel-active) {
+      display: none;
+    }
+
+    &.auth-panel-active {
+      display: flex;
+    }
+  }
+
+  .verification-mode #verification-panel {
+    display: flex;
   }
 }
 
-// حركة التدرج اللوني للـ Overlay
-@keyframes gradientShift {
-  0%,
-  100% {
-    background-position: 0% 50%;
+@media (max-width: 767.98px) {
+  .login-dialog-scroll {
+    width: min(94vw, 560px);
+    max-height: 90vh;
+    max-height: 90dvh;
   }
-  50% {
-    background-position: 100% 50%;
+
+  .auth-panels-wrap {
+    border-radius: 12px;
+  }
+
+  .auth-panel {
+    padding: 1.5rem 1.25rem;
+
+    .row > [class*="col-"] {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  .modern-auth-form {
+    max-width: 100%;
+
+    .brand-welcome {
+      margin-block-end: 1.4rem !important;
+    }
   }
 }
 
-// الفقاعات الزخرفية
-@keyframes blobFloat1 {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
+@media (max-width: 380px) {
+  .login-dialog-scroll {
+    width: 94vw;
   }
-  50% {
-    transform: translate(-18px, 16px) rotate(10deg) scale(1.08);
-  }
-}
 
-@keyframes blobFloat2 {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(0deg) scale(1);
+  .auth-panel {
+    padding: 1.25rem 1rem;
   }
-  50% {
-    transform: translate(16px, -14px) rotate(-8deg) scale(1.1);
-  }
-}
 
-// طفو أيقونة الـ Overlay
-@keyframes overlayIconFloat {
-  0%,
-  100% {
-    transform: translateY(0);
+  .modern-auth-form .brand-welcome h2 {
+    font-size: 1.35rem;
   }
-  50% {
-    transform: translateY(-6px);
-  }
-}
 
-// نبض حلقة أيقونة التحقق
-@keyframes verificationPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba($primary-color, 0.28);
-    transform: scale(1);
+  .dialog-close-btn {
+    inset-block-start: 10px !important;
+    inset-inline-end: 10px !important;
+    width: 34px !important;
+    height: 34px !important;
   }
-  70% {
-    box-shadow: 0 0 0 14px rgba($primary-color, 0);
-    transform: scale(1.06);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba($primary-color, 0);
-    transform: scale(1);
-  }
-}
 
-// دوران حلقة الأيقونة المقطّعة
-@keyframes spinSlow {
-  to {
-    transform: rotate(360deg);
-  }
-}
+  .modern-input-group {
+    min-height: 46px;
 
-// اهتزاز رسائل الخطأ
-@keyframes shakeX {
-  0%,
-  100% {
-    transform: translateX(0);
+    .input-group-text,
+    .form-control,
+    .form-select {
+      padding: 0.6rem;
+    }
   }
-  10%,
-  30%,
-  50%,
-  70%,
-  90% {
-    transform: translateX(-6px);
-  }
-  20%,
-  40%,
-  60%,
-  80% {
-    transform: translateX(6px);
-  }
-}
-
-.error-shake {
-  animation: shakeX 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .auth-panels-wrap,
-  .auth-overlay,
-  .auth-overlay .auth-overlay-content .overlay-icon,
-  .auth-panel.auth-panel-active,
-  .auth-header-icon::after,
-  .verification-icon-wrapper,
-  .error-shake,
-  .fade-in-up {
-    animation: none !important;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
