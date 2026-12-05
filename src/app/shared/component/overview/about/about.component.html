@@ -1,14 +1,19 @@
-<div class="container my-5">
-  <div class="row">
-    <h2 class="mb-4">{{ "about.title" | translate }}</h2>
-    <p class="text-muted">
-      {{ "about.description1" | translate }}
-    </p>
-    <p class="text-muted">
-      {{ "about.description2" | translate }}
-    </p>
-    <p class="text-muted">
-      {{ "about.description3" | translate }}
-    </p>
+<main class="about-page">
+  <div class="container">
+    <header class="about-header">
+      <h2 class="about-title">{{ "about.title" | translate }}</h2>
+    </header>
+
+    <div class="about-content">
+      <section class="about-section">
+        <p>{{ "about.description1" | translate }}</p>
+      </section>
+      <section class="about-section">
+        <p>{{ "about.description2" | translate }}</p>
+      </section>
+      <section class="about-section">
+        <p>{{ "about.description3" | translate }}</p>
+      </section>
+    </div>
   </div>
-</div>
+</main>
