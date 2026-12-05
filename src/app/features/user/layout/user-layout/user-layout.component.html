@@ -1,8 +1,8 @@
-<mat-sidenav-container autosize>
-  <mat-sidenav mode="over" position="start" [opened]="spinnerService.isSideBarOpen()">
-    <div class="d-flex justify-content-end m-3">
-      <button mat-icon-button type="button" (click)="spinnerService.toggleSideBar()" aria-label="Close navigation">
-        <mat-icon>arrow_back</mat-icon>
+<mat-sidenav-container class="storefront-sidenav-container" autosize>
+  <mat-sidenav class="storefront-sidenav-drawer navigation-drawer" mode="over" position="start" [opened]="spinnerService.isSideBarOpen()">
+    <div class="sidenav-header">
+      <button class="sidenav-close-button" mat-icon-button type="button" (click)="spinnerService.toggleSideBar()" aria-label="Close navigation">
+        <mat-icon aria-hidden="true">close</mat-icon>
       </button>
     </div>
     <app-navbar
@@ -13,10 +13,10 @@
     </app-navbar>
   </mat-sidenav>
 
-  <mat-sidenav mode="over" position="end" [opened]="spinnerService.isOpen()">
-    <div class="d-flex justify-content-end m-3">
-      <button mat-icon-button type="button" (click)="spinnerService.toggleSideCart()" aria-label="Close cart">
-        <mat-icon>arrow_back</mat-icon>
+  <mat-sidenav class="storefront-sidenav-drawer cart-drawer" mode="over" position="end" [opened]="spinnerService.isOpen()">
+    <div class="sidenav-header">
+      <button class="sidenav-close-button" mat-icon-button type="button" (click)="spinnerService.toggleSideCart()" aria-label="Close cart">
+        <mat-icon aria-hidden="true">close</mat-icon>
       </button>
     </div>
     <app-card-sidenav (closeSideNav)="spinnerService.closeSideCart()"></app-card-sidenav>
