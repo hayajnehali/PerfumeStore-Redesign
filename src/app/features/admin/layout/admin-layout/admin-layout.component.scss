@@ -294,7 +294,7 @@ mat-sidenav-content.content-wrapper {
   flex: 1 0 auto;
 }
 
-.mobile-nav-overlay {
+.admin-mobile-nav-overlay {
   position: fixed;
   z-index: 1000;
   inset: 0;
@@ -359,19 +359,83 @@ mat-sidenav-content.content-wrapper {
     }
 
     .menu_icon {
+      flex: 0 0 22px;
       width: 22px;
       height: 22px;
+      margin: 0;
       color: #555555;
       font-size: 22px;
       line-height: 22px;
+    }
+
+    .link-label {
+      display: inline-block;
+      min-width: 0;
+      color: #202020;
+      font-family: var(--ff-body, "Tajawal", sans-serif);
+      font-size: var(--fs-control, 0.9375rem);
+      font-weight: 500;
+      line-height: var(--lh-body, 1.6);
+      text-align: start;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .nav-item:first-child .nav-link {
+    justify-content: flex-end;
+    min-height: 40px;
+    padding-block: 4px;
+
+    .menu_icon {
+      cursor: pointer;
     }
   }
 
   .special-item {
     display: flex;
     align-items: center;
+    min-height: 48px;
+    margin-top: 4px;
     padding-inline: 12px;
     border-top: 1px solid #eaeaea;
+
+    ::ng-deep .auth-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 6px 0;
+      color: #202020;
+      background: transparent;
+      font-family: var(--ff-body, "Tajawal", sans-serif);
+    }
+
+    ::ng-deep .icon-container,
+    ::ng-deep .link-container {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    ::ng-deep .menu_icon,
+    ::ng-deep .menu-icon {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      color: #555555;
+      font-size: 22px;
+      line-height: 22px;
+    }
+
+    ::ng-deep .auth-link {
+      color: #202020;
+      font-family: var(--ff-body, "Tajawal", sans-serif);
+      font-size: var(--fs-control, 0.9375rem);
+      font-weight: 500;
+      line-height: var(--lh-body, 1.6);
+      text-decoration: none;
+      white-space: nowrap;
+    }
   }
 }
 
@@ -394,7 +458,7 @@ mat-sidenav-content.content-wrapper {
     padding-inline: 12px;
   }
 
-  .mobile-nav-overlay {
+  .admin-mobile-nav-overlay {
     .nav-container {
       width: min(300px, 88vw);
       padding: 14px 12px;
@@ -405,7 +469,7 @@ mat-sidenav-content.content-wrapper {
 @media (prefers-reduced-motion: reduce) {
   .admin-mat-sidenav,
   .admin-mat-sidenav *,
-  .mobile-nav-overlay * {
+  .admin-mobile-nav-overlay * {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
