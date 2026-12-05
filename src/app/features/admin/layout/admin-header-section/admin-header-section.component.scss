@@ -31,8 +31,8 @@
 .admin-header__logo {
   display: block;
   width: auto;
-  height: clamp(46px, 5vw, 62px);
-  max-width: min(100%, 180px);
+  height: 52px;
+  max-width: 100%;
   object-fit: contain;
 }
 
@@ -91,18 +91,23 @@
   opacity: 1;
 }
 
+@media (max-width: 991.98px) {
+  .admin-header__logo {
+    height: 48px;
+  }
+}
+
 @media (max-width: 767.98px) {
   .admin-header__container {
     padding-top: 8px;
   }
 
   .admin-header__row {
-    min-height: 62px;
+    min-height: 60px;
   }
 
   .admin-header__logo {
-    height: 48px;
-    max-width: min(100%, 150px);
+    height: 44px;
   }
 
   .admin-header__menu-button {
@@ -115,12 +120,17 @@
   }
 }
 
-@media (max-width: 359.98px) {
-  .admin-header__logo {
-    height: 42px;
-    max-width: 124px;
+@media (max-width: 575.98px) {
+  .admin-header__row {
+    min-height: 56px;
   }
 
+  .admin-header__logo {
+    height: 40px;
+  }
+}
+
+@media (max-width: 359.98px) {
   .admin-header__menu-button {
     width: 38px;
     height: 38px;
