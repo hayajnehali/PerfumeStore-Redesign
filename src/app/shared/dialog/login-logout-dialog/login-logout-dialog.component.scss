@@ -2,18 +2,22 @@
 
 :host {
   display: block;
+  box-sizing: border-box;
   width: 100%;
+  max-width: 100%;
   min-width: 0;
 }
 
 .login-dialog-scroll {
-  width: min(92vw, 960px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
   max-height: min(88vh, 820px);
   max-height: min(88dvh, 820px);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-gutter: stable;
+  scrollbar-gutter: auto;
   background: $white-color;
   color: $normal-color;
 }
@@ -500,7 +504,7 @@ html[dir="rtl"] .modern-input-group {
 
 @media (max-width: 991.98px) {
   .login-dialog-scroll {
-    width: min(92vw, 720px);
+    max-width: 720px;
   }
 
   .auth-panels-wrap {
@@ -537,7 +541,7 @@ html[dir="rtl"] .modern-input-group {
 
 @media (max-width: 767.98px) {
   .login-dialog-scroll {
-    width: min(94vw, 560px);
+    max-width: 560px;
     max-height: 90vh;
     max-height: 90dvh;
   }
@@ -567,7 +571,7 @@ html[dir="rtl"] .modern-input-group {
 
 @media (max-width: 380px) {
   .login-dialog-scroll {
-    width: 94vw;
+    max-width: 100%;
   }
 
   .auth-panel {
