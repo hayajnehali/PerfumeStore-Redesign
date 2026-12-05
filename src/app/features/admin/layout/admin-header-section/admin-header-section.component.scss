@@ -1,0 +1,134 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.admin-header {
+  width: 100%;
+  background: #ffffff;
+  color: #202020;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.admin-header__container {
+  padding-top: 12px;
+}
+
+.admin-header__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 76px;
+}
+
+.admin-header__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.admin-header__logo {
+  display: block;
+  width: auto;
+  height: clamp(46px, 5vw, 62px);
+  max-width: min(100%, 180px);
+  object-fit: contain;
+}
+
+.admin-header__side {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.admin-header__side--end {
+  justify-content: flex-end;
+}
+
+.admin-header__mobile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.admin-header__menu-button {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #202020;
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+
+  mat-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  &:hover {
+    background: #f7f7f7;
+    border-color: #d8d8d8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #202020;
+    outline-offset: 3px;
+  }
+}
+
+.admin-header__divider {
+  margin: 10px 0 0;
+  border: 0;
+  border-top: 1px solid #eaeaea;
+  opacity: 1;
+}
+
+@media (max-width: 767.98px) {
+  .admin-header__container {
+    padding-top: 8px;
+  }
+
+  .admin-header__row {
+    min-height: 62px;
+  }
+
+  .admin-header__logo {
+    height: 48px;
+    max-width: min(100%, 150px);
+  }
+
+  .admin-header__menu-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .admin-header__divider {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .admin-header__logo {
+    height: 42px;
+    max-width: 124px;
+  }
+
+  .admin-header__menu-button {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-header__menu-button {
+    transition: none;
+  }
+}
