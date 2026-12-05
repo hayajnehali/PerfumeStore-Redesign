@@ -13,6 +13,9 @@ mat-sidenav-container {
 
 .admin-mat-sidenav {
   display: flex;
+  font-family: var(--ff-body, "Tajawal", sans-serif);
+  font-size: var(--fs-body, 1rem);
+  line-height: var(--lh-body, 1.6);
   flex-direction: column;
   width: 260px;
   height: 100vh;
@@ -161,9 +164,9 @@ mat-sidenav-container {
           overflow: hidden;
           color: inherit;
           font-family: var(--ff-body, "Tajawal", sans-serif);
-          font-size: 0.925rem;
+          font-size: var(--fs-control, 0.9375rem);
           font-weight: 500;
-          line-height: 1.4;
+          line-height: var(--lh-body, 1.6);
           text-overflow: ellipsis;
           white-space: nowrap;
         }
@@ -231,6 +234,8 @@ mat-sidenav-container {
           background: transparent;
           border-radius: 8px;
           font-family: var(--ff-body, "Tajawal", sans-serif);
+          font-size: var(--fs-control, 0.9375rem);
+          line-height: var(--lh-body, 1.6);
 
           .menu_icon,
           .menu-icon {
@@ -245,8 +250,9 @@ mat-sidenav-container {
           .auth-link {
             color: #555555 !important;
             font-family: var(--ff-body, "Tajawal", sans-serif);
-            font-size: 0.875rem;
+            font-size: var(--fs-control, 0.9375rem);
             font-weight: 500;
+            line-height: var(--lh-body, 1.6);
           }
 
           &:hover {
@@ -327,7 +333,9 @@ mat-sidenav-content.content-wrapper {
     border-radius: 8px;
     color: #333333;
     font-family: var(--ff-body, "Tajawal", sans-serif);
-    font-size: 0.95rem;
+    font-size: var(--fs-control, 0.9375rem);
+    line-height: var(--lh-body, 1.6);
+    font-weight: 500;
     cursor: pointer;
     transition: background-color 160ms ease;
 
