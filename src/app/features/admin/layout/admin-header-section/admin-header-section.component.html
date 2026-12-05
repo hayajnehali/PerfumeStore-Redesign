@@ -1,34 +1,41 @@
 <!-- Offcanvas Menu Begin -->
 <div class="offcanvas-menu-overlay"></div>
-<header class="header">
+<header class="admin-header">
   <app-top-bar></app-top-bar>
-  <div class="container containerMenu">
-    <div class="row align-items-center">
-      <div
-        class="col-2 col-md-4 mb-2 mb-md-0 d-flex flex-wrap justify-content-between"
-      ></div>
-      <div class="col-8 col-md-4 text-center mb-2 mb-md-0">
+
+  <div class="container admin-header__container">
+    <div class="admin-header__row">
+      <div class="admin-header__side admin-header__side--start"></div>
+
+      <div class="admin-header__brand">
         <img
           src="./assets/img/R.png"
           alt="Logo"
-          style="height: 70px; width: auto"
-          class="img-fluid"
+          class="admin-header__logo img-fluid"
         />
       </div>
-      <div class="col-2 col-md-4">
+
+      <div class="admin-header__side admin-header__side--end">
         @if (!responsiveService.isMobile()) {
         <!-- <div class="lang mt-2 mt-sm-0 d-flex justify-content-md-end">
           <app-language-button></app-language-button>
           <app-login-logout-button></app-login-logout-button>
         </div> -->
         }@else {
-        <div class="lang mt-2 mt-sm-0 d-flex justify-content-md-end">
-          <mat-icon (click)="responsiveService.navBarOpen()">menu</mat-icon>
+        <div class="admin-header__mobile-actions">
+          <button
+            type="button"
+            class="admin-header__menu-button"
+            aria-label="Open navigation menu"
+            (click)="responsiveService.navBarOpen()"
+          >
+            <mat-icon aria-hidden="true">menu</mat-icon>
+          </button>
         </div>
         }
       </div>
     </div>
 
-    <hr class="mb-4 header__menu" />
+    <hr class="admin-header__divider" />
   </div>
 </header>
